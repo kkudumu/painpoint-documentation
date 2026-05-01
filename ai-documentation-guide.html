@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Documentation & Automation — The Complete Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────────── */
+    :root {
+      --green-50:  #f0fdf7;
+      --green-100: #dcfcec;
+      --green-200: #aaface;
+      --green-400: #34d399;
+      --green-500: #10b981;
+      --green-600: #02a95c;  /* GoFundMe signature */
+      --green-700: #027a42;
+      --green-800: #015c32;
+      --orange:    #f97316;
+      --orange-lt: #fff7ed;
+      --blue:      #2563eb;
+      --blue-lt:   #eff6ff;
+      --purple:    #7c3aed;
+      --purple-lt: #f5f3ff;
+      --gray-50:   #f9fafb;
+      --gray-100:  #f3f4f6;
+      --gray-200:  #e5e7eb;
+      --gray-300:  #d1d5db;
+      --gray-400:  #9ca3af;
+      --gray-600:  #4b5563;
+      --gray-700:  #374151;
+      --gray-800:  #1f2937;
+      --gray-900:  #111827;
+      --white:     #ffffff;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,.07), 0 2px 4px -1px rgba(0,0,0,.05);
+      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,.08), 0 4px 10px -2px rgba(0,0,0,.05);
+      --shadow-xl: 0 20px 40px -4px rgba(0,0,0,.10), 0 8px 16px -4px rgba(0,0,0,.06);
+      --radius:    12px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green-600); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .875em;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      padding: 2px 7px;
+    }
+
+    /* ─── NAVIGATION ────────────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--gray-900);
+    }
+    .nav-brand .dot {
+      width: 10px; height: 10px;
+      background: var(--green-600);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--gray-600); transition: color .2s; }
+    .nav-links a:hover { color: var(--green-600); text-decoration: none; }
+    .nav-cta {
+      background: var(--green-600);
+      color: var(--white) !important;
+      padding: .45rem 1.1rem;
+      border-radius: 50px;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--green-700) !important; transform: translateY(-1px); }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(160deg, #f0fdf7 0%, #ffffff 50%, #eff6ff 100%);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 6rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(2,169,92,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(37,99,235,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--green-100);
+      color: var(--green-700);
+      border: 1px solid var(--green-200);
+      border-radius: 50px;
+      padding: .35rem 1rem;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge svg { width: 14px; height: 14px; }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      color: var(--gray-900);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green-600);
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--gray-600);
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+      font-weight: 500;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .meta-chip {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+    .meta-chip .icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+    }
+    .icon-green  { background: var(--green-100); }
+    .icon-orange { background: var(--orange-lt); }
+    .icon-blue   { background: var(--blue-lt);   }
+
+    /* ─── PROGRESS BAR (GoFundMe signature) ────────────────────── */
+    .progress-section {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 2rem;
+    }
+    .progress-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: .75rem;
+    }
+    .progress-label { font-weight: 700; font-size: 1rem; color: var(--gray-800); }
+    .progress-count { font-size: .875rem; color: var(--gray-500); font-weight: 600; }
+    .progress-track {
+      height: 12px;
+      background: var(--gray-100);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-600), var(--green-400));
+      border-radius: 50px;
+      width: 0;
+      animation: fillBar 1.6s cubic-bezier(.4,0,.2,1) .3s forwards;
+    }
+    @keyframes fillBar { to { width: 85%; } }
+    .progress-milestones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+    .milestone {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--gray-500);
+    }
+    .milestone.done { color: var(--green-600); }
+    .milestone .check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .6rem;
+    }
+    .milestone.done .check { background: var(--green-600); color: white; }
+
+    /* ─── LAYOUT ────────────────────────────────────────────────── */
+    .page {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ─── SIDEBAR TOC ───────────────────────────────────────────── */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+    }
+    .toc-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-title {
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 1rem;
+    }
+    .toc-list { list-style: none; }
+    .toc-list li { margin-bottom: .15rem; }
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .4rem .6rem;
+      border-radius: 8px;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      transition: background .15s, color .15s;
+    }
+    .toc-list a:hover {
+      background: var(--green-50);
+      color: var(--green-600);
+      text-decoration: none;
+    }
+    .toc-list .toc-num {
+      font-size: .7rem;
+      font-weight: 800;
+      color: var(--gray-300);
+      width: 18px;
+      flex-shrink: 0;
+    }
+    .toc-divider { height: 1px; background: var(--gray-100); margin: .75rem 0; }
+
+    /* ─── MAIN CONTENT ──────────────────────────────────────────── */
+    .main > section { margin-bottom: 4rem; }
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+    }
+    .eyebrow-green  { color: var(--green-600); }
+    .eyebrow-orange { color: var(--orange); }
+    .eyebrow-blue   { color: var(--blue); }
+    .eyebrow-purple { color: var(--purple); }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.9rem;
+      color: var(--gray-900);
+      line-height: 1.2;
+      margin-bottom: .75rem;
+    }
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      max-width: 680px;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    /* ─── CARDS ─────────────────────────────────────────────────── */
+    .card-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .card-grid-2 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .card-grid-3 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+    .card-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .card-icon-green  { background: var(--green-100); }
+    .card-icon-orange { background: var(--orange-lt); }
+    .card-icon-blue   { background: var(--blue-lt);   }
+    .card-icon-purple { background: var(--purple-lt); }
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: .4rem;
+    }
+    .card p {
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .2rem .55rem;
+      border-radius: 50px;
+      margin-top: .8rem;
+    }
+    .tag-green  { background: var(--green-100);  color: var(--green-700); }
+    .tag-orange { background: var(--orange-lt);  color: #b45309; }
+    .tag-blue   { background: var(--blue-lt);    color: var(--blue); }
+    .tag-purple { background: var(--purple-lt);  color: var(--purple); }
+
+    /* ─── HOOK TABLE ────────────────────────────────────────────── */
+    .hook-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+    .hook-table thead tr {
+      background: var(--gray-800);
+      color: var(--white);
+    }
+    .hook-table th {
+      padding: .75rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .hook-table th:first-child { border-radius: 12px 0 0 0; }
+    .hook-table th:last-child  { border-radius: 0 12px 0 0; }
+    .hook-table tbody tr {
+      border-bottom: 1px solid var(--gray-100);
+      transition: background .15s;
+    }
+    .hook-table tbody tr:hover { background: var(--gray-50); }
+    .hook-table td {
+      padding: .85rem 1rem;
+      color: var(--gray-700);
+      vertical-align: top;
+    }
+    .hook-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--green-700);
+      background: var(--green-50);
+      padding: .2rem .55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .hook-badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 800;
+      padding: .15rem .5rem;
+      border-radius: 50px;
+    }
+    .badge-rec { background: #fef3c7; color: #92400e; }
+    .badge-use { background: var(--green-100); color: var(--green-700); }
+
+    /* ─── PROMPT CARDS ──────────────────────────────────────────── */
+    .prompt-card {
+      background: var(--gray-900);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .75rem 1.25rem;
+      background: var(--gray-800);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .prompt-title {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--gray-400);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .prompt-badge {
+      font-size: .7rem;
+      font-weight: 800;
+      padding: .2rem .6rem;
+      border-radius: 50px;
+      background: rgba(2,169,92,.2);
+      color: var(--green-400);
+    }
+    .prompt-body {
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .875rem;
+      line-height: 1.8;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .prompt-body .kw { color: var(--green-400); font-weight: 600; }
+    .prompt-body .str { color: #fbbf24; }
+    .prompt-body .cm { color: #64748b; }
+    .prompt-context {
+      padding: .9rem 1.25rem;
+      background: rgba(255,255,255,.03);
+      border-top: 1px solid rgba(255,255,255,.06);
+      font-size: .82rem;
+      color: var(--gray-500);
+      font-style: italic;
+    }
+    .copy-btn {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--gray-400);
+      border-radius: 8px;
+      padding: .3rem .75rem;
+      font-size: .75rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      transition: background .15s;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,.15); color: white; }
+
+    /* ─── CALLOUTS ──────────────────────────────────────────────── */
+    .callout {
+      display: flex;
+      gap: 1rem;
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+    .callout-body h4 { font-size: .9rem; font-weight: 800; margin-bottom: .25rem; }
+    .callout-body p { font-size: .875rem; line-height: 1.6; }
+    .callout-green  { background: var(--green-50);  border: 1px solid var(--green-200);  }
+    .callout-green  .callout-body h4 { color: var(--green-700); }
+    .callout-orange { background: var(--orange-lt); border: 1px solid #fed7aa; }
+    .callout-orange .callout-body h4 { color: #c2410c; }
+    .callout-blue   { background: var(--blue-lt);   border: 1px solid #bfdbfe; }
+    .callout-blue   .callout-body h4 { color: var(--blue); }
+    .callout-purple { background: var(--purple-lt); border: 1px solid #ddd6fe; }
+    .callout-purple .callout-body h4 { color: var(--purple); }
+
+    /* ─── STEPS ─────────────────────────────────────────────────── */
+    .steps { counter-reset: step; }
+    .step {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+    }
+    .step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 44px;
+      bottom: -1.75rem;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--green-200), transparent);
+    }
+    .step-num {
+      counter-increment: step;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--green-600);
+      color: white;
+      font-weight: 800;
+      font-size: .9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-content h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: .35rem;
+      padding-top: .55rem;
+    }
+    .step-content p { font-size: .9rem; color: var(--gray-600); }
+
+    /* ─── PHILOSOPHY SECTION ────────────────────────────────────── */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .philosophy-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .philosophy-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .philosophy-card.accent-green::before  { background: var(--green-600); }
+    .philosophy-card.accent-orange::before { background: var(--orange); }
+    .philosophy-card.accent-blue::before   { background: var(--blue); }
+    .philosophy-card.accent-purple::before { background: var(--purple); }
+    .philosophy-quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--gray-800);
+      line-height: 1.5;
+      margin-bottom: .8rem;
+    }
+    .philosophy-explain { font-size: .85rem; color: var(--gray-500); }
+
+    /* ─── QUICK REF ─────────────────────────────────────────────── */
+    .quick-ref {
+      background: var(--gray-900);
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .quick-ref::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(2,169,92,.25) 0%, transparent 70%);
+    }
+    .quick-ref h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: .5rem;
+    }
+    .quick-ref-sub { color: var(--gray-400); font-size: .95rem; margin-bottom: 2rem; }
+    .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .qr-col h4 {
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--green-400);
+      margin-bottom: .75rem;
+    }
+    .qr-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      margin-bottom: .6rem;
+    }
+    .qr-item .bullet {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green-400);
+      margin-top: .55rem;
+      flex-shrink: 0;
+    }
+    .qr-item span { font-size: .875rem; color: var(--gray-300); line-height: 1.5; }
+    .qr-item code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--green-400);
+    }
+
+    /* ─── TOOL GRID ─────────────────────────────────────────────── */
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .tool-card {
+      background: var(--white);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .tool-card:hover { border-color: var(--green-400); box-shadow: var(--shadow-md); }
+    .tool-card .tool-name { font-weight: 800; font-size: .95rem; color: var(--gray-900); }
+    .tool-card .tool-desc { font-size: .82rem; color: var(--gray-500); }
+    .tool-card .tool-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--green-600);
+      background: var(--green-50);
+      padding: .2rem .5rem;
+      border-radius: 5px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    /* ─── DIVIDER ───────────────────────────────────────────────── */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gray-200), transparent);
+      margin: 3.5rem 0;
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    .footer {
+      background: var(--gray-900);
+      color: var(--gray-400);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+    .footer p { font-size: .875rem; max-width: 500px; margin: 0 auto .5rem; }
+    .footer-accent { color: var(--green-400); font-weight: 700; }
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-inner > * {
+      animation: fadeUp .5s ease both;
+    }
+    .hero-inner > *:nth-child(1) { animation-delay: .05s; }
+    .hero-inner > *:nth-child(2) { animation-delay: .15s; }
+    .hero-inner > *:nth-child(3) { animation-delay: .25s; }
+    .hero-inner > *:nth-child(4) { animation-delay: .35s; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .page { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .qr-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media print {
+      .nav, .sidebar { display: none; }
+      .page { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="dot"></span>
+      AI Documentation Guide
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hooks">Hooks</a></li>
+      <li><a href="#claude-md">CLAUDE.md</a></li>
+      <li><a href="#prompts">Prompts</a></li>
+      <li><a href="#playwright">Playwright</a></li>
+      <li><a href="#codex">Codex</a></li>
+      <li><a href="#gemini">Gemini</a></li>
+      <li><a href="#quickref" class="nav-cta">Quick Ref</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════ HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="3"/></svg>
+      AI Coding Harness Mastery
+    </div>
+    <h1>Automate Your Documentation<br/><em>While You Build</em></h1>
+    <p class="hero-sub">
+      A practical guide to using hooks, CLAUDE.md, Mermaid diagrams, and the Playwright CLI
+      (with SKILLS) to capture design decisions, architecture, and breadcrumbs automatically
+      — so future you (and future AI) always knows what past you decided. Updated for
+      Claude Code, Codex, and Gemini in 2026.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-chip">
+        <div class="icon icon-green">🪝</div>
+        Claude Code Hooks
+      </div>
+      <div class="meta-chip">
+        <div class="icon icon-blue">📋</div>
+        CLAUDE.md System
+      </div>
+      <div class="meta-chip">
+        <div class="icon icon-orange">🎭</div>
+        Playwright CLI + SKILLS
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ PROGRESS -->
+<div class="progress-section">
+  <div class="progress-inner">
+    <div class="progress-header">
+      <span class="progress-label">Your Learning Journey</span>
+      <span class="progress-count">6 core concepts · 5 ready-to-use prompts</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="progress-milestones">
+      <div class="milestone done"><div class="check">✓</div> Understand Hooks</div>
+      <div class="milestone done"><div class="check">✓</div> Configure CLAUDE.md</div>
+      <div class="milestone done"><div class="check">✓</div> Design Decision Logging</div>
+      <div class="milestone done"><div class="check">✓</div> Architecture Diagrams</div>
+      <div class="milestone done"><div class="check">✓</div> Playwright Browser Automation</div>
+      <div class="milestone"><div class="check"></div> Ship to Your Team</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ MAIN -->
+<div class="page">
+
+  <!-- ─── SIDEBAR TOC ─────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="toc-card">
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#hooks"><span class="toc-num">01</span>What Are Hooks?</a></li>
+        <li><a href="#hook-types"><span class="toc-num">02</span>Hook Types Reference</a></li>
+        <li><a href="#claude-md"><span class="toc-num">03</span>CLAUDE.md Guide</a></li>
+        <li><a href="#documentation"><span class="toc-num">04</span>Documentation Strategy</a></li>
+        <li><a href="#prompts"><span class="toc-num">05</span>Prompt Library</a></li>
+        <li><a href="#playwright"><span class="toc-num">06</span>Playwright CLI</a></li>
+        <li><a href="#codex"><span class="toc-num">07</span>Codex &amp; AGENTS.md</a></li>
+        <li><a href="#gemini"><span class="toc-num">08</span>Gemini CLI</a></li>
+        <li><a href="#tools"><span class="toc-num">09</span>Supporting Tools</a></li>
+        <li><a href="#philosophy"><span class="toc-num">10</span>Core Philosophy</a></li>
+        <div class="toc-divider"></div>
+        <li><a href="#quickref"><span class="toc-num">⚡</span>Quick Reference</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ─────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- ══════════════════════════════════════════════════ SECTION 1 -->
+    <section id="hooks">
+      <div class="section-eyebrow eyebrow-green">🪝 Section 01</div>
+      <h2 class="section-title">What Are Hooks — and Why They Matter</h2>
+      <p class="section-lead">
+        Hooks are the <strong>deterministic guardrails</strong> of AI coding harnesses. While
+        CLAUDE.md steers behavior, hooks <em>enforce</em> it — they fire at precise moments
+        and cannot be glossed over by a context-heavy conversation.
+      </p>
+
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <div class="card-icon card-icon-green">🪝</div>
+          <h3>What is a Hook?</h3>
+          <p>A shell command that runs automatically at a specific event in the AI coding session — before a tool call, after Claude responds, when you submit a prompt, etc.</p>
+          <span class="card-tag tag-green">All Major Harnesses</span>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-orange">⚡</div>
+          <h3>Why Use Hooks?</h3>
+          <p>CLAUDE.md can be ignored when context gets cluttered. A hook <em>stops</em> the flow and forces action — it's the difference between a guideline and a guarantee.</p>
+          <span class="card-tag tag-orange">Deterministic</span>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-blue">🔄</div>
+          <h3>Universal Support</h3>
+          <p>Claude Code, Codex, Gemini — every self-respecting coding harness supports hooks. Specific hook names may differ between platforms.</p>
+          <span class="card-tag tag-blue">Cross-Platform</span>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-purple">📚</div>
+          <h3>Documentation Use Case</h3>
+          <p>Hooks are the secret to <em>automatic</em> documentation. Log design decisions to <code>design.md</code>, update architecture diagrams on every code change — zero manual effort.</p>
+          <span class="card-tag tag-purple">Key Use Case</span>
+        </div>
+      </div>
+
+      <div class="callout callout-green">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <h4>The Core Insight</h4>
+          <p>Even if Claude ignores your CLAUDE.md instructions when the context window gets heavy, a hook will always fire. It's a deterministic interrupt — "Yo, hold on. Take a look at this."</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════════ SECTION 2 -->
+    <section id="hook-types">
+      <div class="section-eyebrow eyebrow-green">📋 Section 02</div>
+      <h2 class="section-title">Hook Types Reference</h2>
+      <p class="section-lead">
+        Claude Code shipped with ~9 hook events at launch and now exposes <strong>25+</strong> in 2026 — including new <em>InstructionsLoaded</em>, <em>PermissionRequest</em>, <em>FileChanged</em>, <em>WorktreeCreate</em>, and <em>Elicitation</em> events. Below are the most useful ones for documentation automation. Hook names are <strong>PascalCase</strong> (e.g., <code>Stop</code>, not <code>stop</code>).
+      </p>
+
+      <table class="hook-table">
+        <thead>
+          <tr>
+            <th>Hook Name</th>
+            <th>When It Fires</th>
+            <th>Best For</th>
+            <th>Rec.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="hook-name">SessionStart</span></td>
+            <td>When a new Claude Code session begins (matches <code>startup|resume|clear|compact</code>)</td>
+            <td>Loading context, injecting project state, persisting env via <code>$CLAUDE_ENV_FILE</code></td>
+            <td><span class="hook-badge badge-use">Useful</span></td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">UserPromptSubmit</span></td>
+            <td>Immediately after you hit Enter on a message</td>
+            <td>Capturing <em>your</em> intent; pre-flight checks; injecting <code>additionalContext</code> into the turn</td>
+            <td><span class="hook-badge badge-use">Useful</span></td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">PreToolUse</span></td>
+            <td>Before Claude calls any tool (with <code>matcher</code> for tool name regex)</td>
+            <td>Safety checks; permission decisions (<code>allow</code>/<code>deny</code>/<code>ask</code>); rewriting tool args via <code>updatedInput</code></td>
+            <td><span class="hook-badge badge-use">Useful</span></td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">PostToolUse</span></td>
+            <td>After Claude finishes a tool call</td>
+            <td>Triggering diagram updates after file edits; audit trail; secret scans</td>
+            <td><span class="hook-badge badge-rec">⭐ Recommended</span></td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">Stop</span></td>
+            <td>When Claude finishes its response</td>
+            <td>Logging design decisions with full context; updating docs after code is written</td>
+            <td><span class="hook-badge badge-rec">⭐ Recommended</span></td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">StopFailure</span></td>
+            <td>When Claude's response errors or is interrupted</td>
+            <td>Error logging; alerting; fallback triggers</td>
+            <td><span class="hook-badge badge-use">Situational</span></td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">SubagentStop</span></td>
+            <td>When a subagent (Task tool) finishes</td>
+            <td>Capturing parallel agent outputs; routing results back to a coordinator</td>
+            <td><span class="hook-badge badge-use">Useful</span></td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">Notification</span></td>
+            <td>When Claude shows a notification (input request, idle alert)</td>
+            <td>Desktop alerts; routing notifications to Slack/Teams</td>
+            <td><span class="hook-badge badge-use">Situational</span></td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">PreCompact</span></td>
+            <td>Before Claude compacts the transcript</td>
+            <td>Persisting state that would otherwise be summarized away</td>
+            <td><span class="hook-badge badge-use">Useful</span></td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">SessionEnd</span></td>
+            <td>When a session closes (matches <code>clear|resume|logout|prompt_input_exit|other</code>)</td>
+            <td>Final flush of logs; metrics; cleanup</td>
+            <td><span class="hook-badge badge-use">Useful</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-blue" style="margin-top:1.5rem">
+        <div class="callout-icon">🎯</div>
+        <div class="callout-body">
+          <h4>Choosing Between Stop vs UserPromptSubmit</h4>
+          <p>Use <strong>UserPromptSubmit</strong> to capture your part of the conversation (your decision/intent). Use <strong>Stop</strong> to capture the full context — including what Claude wrote, what functions it created, what files it changed. For documentation breadcrumbs, <strong>Stop</strong> is almost always the right choice.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-orange" style="margin-top:1rem">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <h4>Security &amp; Exit Codes (read this before shipping a hook)</h4>
+          <p>Hooks run shell commands with <strong>your full user permissions</strong> — they can read any file, hit the network, and run anything. Use <strong>exit code 2</strong> to block (stderr is fed back to Claude as feedback); exit code 1 is treated as <em>non-blocking</em>. Output JSON only on stdout — shell rc-file noise breaks parsing. Reference scripts via <code>"$CLAUDE_PROJECT_DIR"/.claude/hooks/x.sh</code>. HTTP hooks only interpolate env vars listed in <code>allowedEnvVars</code> to prevent secret leakage.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-green" style="margin-top:1rem">
+        <div class="callout-icon">📚</div>
+        <div class="callout-body">
+          <h4>Official 2026 Documentation</h4>
+          <p>
+            Hooks reference: <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">code.claude.com/docs/en/hooks</a> ·
+            How-to guide: <a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">code.claude.com/docs/en/hooks-guide</a> ·
+            Best practices: <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">code.claude.com/docs/en/best-practices</a> ·
+            Security: <a href="https://www.anthropic.com/news/claude-code-security" target="_blank" rel="noopener">anthropic.com/news/claude-code-security</a>.
+            <br/><em>Note: <code>docs.anthropic.com/en/docs/claude-code/*</code> URLs now 301-redirect to <code>code.claude.com/docs/en/*</code>.</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════════ SECTION 3 -->
+    <section id="claude-md">
+      <div class="section-eyebrow eyebrow-orange">📄 Section 03</div>
+      <h2 class="section-title">CLAUDE.md — The Project Memory File</h2>
+      <p class="section-lead">
+        CLAUDE.md is loaded at the start of <em>every</em> Claude Code session and re-read
+        after <code>/compact</code>. It's how you steer Claude's behavior, set rules, and
+        document non-obvious project context. Treat it like code: review it when things go
+        wrong, prune it regularly.
+      </p>
+
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <div class="card-icon card-icon-orange">📥</div>
+          <h3>Always Loaded</h3>
+          <p>Every new conversation includes your CLAUDE.md content. Subdirectory <code>CLAUDE.md</code> files lazy-load when Claude touches files in that path. Use <code>/init</code> to bootstrap one.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-orange">⚠️</div>
+          <h3>Not a Guarantee</h3>
+          <p>Adherence degrades past <strong>~200 lines</strong> per Anthropic. Under heavy context (lots of MCP servers, long chats), Claude <em>can</em> gloss over CLAUDE.md. This is why hooks exist — they enforce where CLAUDE.md only guides.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-blue" style="margin-top:1.5rem">
+        <div class="callout-icon">🗂️</div>
+        <div class="callout-body">
+          <h4>Hierarchy (more specific wins on conflict)</h4>
+          <p>
+            <strong>1. Managed policy</strong> (enterprise, can't be excluded) →
+            <strong>2. Project</strong> <code>./CLAUDE.md</code> or <code>./.claude/CLAUDE.md</code> (committed) →
+            <strong>3. User</strong> <code>~/.claude/CLAUDE.md</code> (all your projects) →
+            <strong>4. Local</strong> <code>./CLAUDE.local.md</code> (gitignored, personal-per-project).
+            Use <code>@path/to/file</code> imports (recursive up to 5 hops) to organize. <code>HTML &lt;!-- comments --&gt;</code> are stripped before injection — free maintainer notes.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-green" style="margin-top:1rem">
+        <div class="callout-icon">✅</div>
+        <div class="callout-body">
+          <h4>2026 Best Practices</h4>
+          <p>
+            <strong>Cap at ~200 lines</strong> (HumanLayer says &lt;60 is ideal). For each line ask: <em>"would removing this cause Claude to make mistakes?"</em> If not, cut it.
+            <strong>Be specific and verifiable</strong> — "Run <code>npm test</code> before committing" beats "test your changes."
+            <strong>Include only what Claude can't infer</strong> — build/test commands, code style that differs from defaults, repo etiquette, env quirks, project-specific decisions. Skip language conventions and self-evident rules.
+            <strong>Move conditional content out</strong> — use <code>.claude/rules/*.md</code> with <code>paths:</code> frontmatter for path-scoped rules, and <code>.claude/skills/SKILL.md</code> for on-demand workflows.
+            <strong>Don't put lint rules in CLAUDE.md</strong> — leave that to formatters; for things that <em>must</em> happen every time, use hooks.
+            <strong>Use <code>IMPORTANT</code> / <code>YOU MUST</code> sparingly</strong> — emphasis improves compliance for the few rules that matter most, but if you need it on everything, the file is too long.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-orange" style="margin-top:1rem">
+        <div class="callout-icon">✏️</div>
+        <div class="callout-body">
+          <h4>You Can Edit It Any Time</h4>
+          <p>CLAUDE.md is just a markdown file. Change the voice, add rules, document architectural decisions, restrict behaviors — just edit the file and your next conversation picks it up. Example: "Update CLAUDE.md to have Claude respond like Douglas Adams / Hitchhiker's Guide to the Galaxy."</p>
+        </div>
+      </div>
+
+      <div class="steps" style="margin-top:2rem">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Bootstrap with <code>/init</code></h4>
+            <p>Claude scans the codebase and writes a starter CLAUDE.md in the project root. Set <code>CLAUDE_CODE_NEW_INIT=1</code> for the multi-phase interactive flow that also offers to scaffold skills and hooks.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Prune what <code>/init</code> generated</h4>
+            <p>Don't ship the auto-generated content unedited — it's a starting point, not the final form. Strip lines that just describe the codebase (Claude can read it). Keep only the non-obvious rules.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Pair with hooks for guaranteed enforcement</h4>
+            <p>CLAUDE.md is advisory. Hooks are deterministic. If a rule must run every time (secret scans, formatters, doc updates) → it belongs in a hook, not CLAUDE.md.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Iterate — update whenever behavior drifts</h4>
+            <p>If Claude does something weird, update CLAUDE.md to address it. Customize compaction with rules like <em>"When compacting, preserve the full list of modified files and test commands"</em> so critical state survives <code>/compact</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-green" style="margin-top:1.5rem">
+        <div class="callout-icon">📚</div>
+        <div class="callout-body">
+          <h4>Official 2026 Documentation</h4>
+          <p>
+            Memory / CLAUDE.md: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">code.claude.com/docs/en/memory</a> ·
+            Best practices (Anthropic): <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">code.claude.com/docs/en/best-practices</a> ·
+            Community guide: <a href="https://www.humanlayer.dev/blog/writing-a-good-claude-md" target="_blank" rel="noopener">HumanLayer — Writing a good CLAUDE.md</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════════ SECTION 4 -->
+    <section id="documentation">
+      <div class="section-eyebrow eyebrow-blue">📁 Section 04</div>
+      <h2 class="section-title">The Documentation Automation Strategy</h2>
+      <p class="section-lead">
+        The goal: leave breadcrumbs so that when you or another AI returns to a project,
+        it can instantly understand what was decided and why — without re-reading the entire
+        codebase from scratch.
+      </p>
+
+      <div class="card-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem;">
+        <div class="card" style="border-top: 3px solid var(--green-600);">
+          <div class="card-icon card-icon-green">📝</div>
+          <h3>design.md</h3>
+          <p>Captures design decisions, architectural choices, and the reasoning behind them. Hook: auto-log after every stop event where a design decision was made.</p>
+          <span class="card-tag tag-green">Human-readable</span>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--blue);">
+          <div class="card-icon card-icon-blue">🗺️</div>
+          <h3>architecture.mmd</h3>
+          <p>A Mermaid diagram showing every file, function, and how they connect. Acts as an index — AI tools can read it instead of searching the full codebase.</p>
+          <span class="card-tag tag-blue">AI-readable index</span>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--orange);">
+          <div class="card-icon card-icon-orange">🪝</div>
+          <h3>Hook Automation</h3>
+          <p>Both files stay current automatically via stop hooks — no manual updates needed. Every code change triggers a diagram refresh; every decision logs itself.</p>
+          <span class="card-tag tag-orange">Zero maintenance</span>
+        </div>
+      </div>
+
+      <div class="callout callout-purple">
+        <div class="callout-icon">🔑</div>
+        <div class="callout-body">
+          <h4>Why This Matters: The Non-Determinism Problem</h4>
+          <p>AI tools are non-deterministic — they could search your codebase five times and come up with five different understandings. A static, authoritative <code>architecture.mmd</code> eliminates that variance. Future Claude reads the index, not the code. This is speed AND correctness.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.1rem; font-weight:800; margin: 2rem 0 1rem; color: var(--gray-900);">What to Capture in Each File</h3>
+
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <h3 style="color:var(--green-700)">📝 docs/design.md</h3>
+          <ul style="list-style:none; font-size:.9rem; color:var(--gray-600); line-height:2;">
+            <li>▸ What decision was made</li>
+            <li>▸ Why it was made (the reasoning)</li>
+            <li>▸ What alternatives were considered</li>
+            <li>▸ Which functions or files were created</li>
+            <li>▸ Timestamp and session context</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--blue)">🗺️ architecture.mmd</h3>
+          <ul style="list-style:none; font-size:.9rem; color:var(--gray-600); line-height:2;">
+            <li>▸ Every file in the project</li>
+            <li>▸ Every function and its purpose</li>
+            <li>▸ How files route to and call each other</li>
+            <li>▸ Data flow arrows</li>
+            <li>▸ Updated on every file edit</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-blue" style="margin-top:1.5rem">
+        <div class="callout-icon">🔍</div>
+        <div class="callout-body">
+          <h4>Pro Tip: Mine Past Conversations from the JSONL Transcripts</h4>
+          <p>
+            Claude Code persists every session as a JSONL file under
+            <code>~/.claude/projects/&lt;flattened-project-path&gt;/&lt;session-id&gt;.jsonl</code>
+            (Windows: <code>C:\Users\&lt;you&gt;\.claude\projects\...</code>). When you need context
+            from a previous thread — a decision you remember discussing, a file path you wrote
+            down somewhere, a constraint that came up two weeks ago — just ask Claude:
+            <em>"can you pull any other info from the other threads in the jsonl files for this folder?"</em>
+            and have it dispatch a subagent to mine those transcripts <strong>without bloating
+            your current context</strong>. Great when CLAUDE.md, design.md, and the diagram don't
+            cover something that was decided mid-conversation but never written down.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════════ SECTION 5 -->
+    <section id="prompts">
+      <div class="section-eyebrow eyebrow-purple">💬 Section 05</div>
+      <h2 class="section-title">Prompt Library — Copy &amp; Use These</h2>
+      <p class="section-lead">
+        These are the exact prompts used in the session. Copy them directly into Claude Code,
+        adapt the file paths to your project, and you're running.
+      </p>
+
+      <!-- PROMPT 1 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #1 — Design Decision Hook</span>
+          <span class="prompt-badge">Stop Hook · design.md</span>
+        </div>
+        <div class="prompt-body"><span class="kw">Create</span> a <span class="str">stop hook</span> that when I ask for a design decision or architectural decision, that's captured along with the functions and paths that Claude creates based on those decisions and automatically log all of that information to <span class="str">docs/design.md</span></div>
+        <div class="prompt-context">Use this to auto-log every design choice made during a session. The stop hook fires after Claude responds, so it captures Claude's full output — including what files and functions were created in response to the decision.</div>
+      </div>
+
+      <!-- PROMPT 2 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #2 — Architecture Diagram Hook</span>
+          <span class="prompt-badge">Stop Hook · architecture.mmd</span>
+        </div>
+        <div class="prompt-body"><span class="kw">Create</span> a <span class="str">stop hook</span> that whenever I make an architectural decision, we make a decision via the <span class="kw">planning mode</span>. We add this to a mermaid diagram called <span class="str">architecture</span>.
+
+This should contain every file and function and how they all route and connect so that Claude Code or any AI coding tool can use it as an <span class="kw">index</span> so that it doesn't have to search the full codebase to find how something works.</div>
+        <div class="prompt-context">The hook fires on every stop event where files were edited. This keeps the architecture diagram perpetually current — no stale docs. Fire after plan approval AND every stop to keep it fresh.</div>
+      </div>
+
+      <!-- PROMPT 3 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #3 — Playwright Browser Automation</span>
+          <span class="prompt-badge">Browser Task</span>
+        </div>
+        <div class="prompt-body"><span class="kw">Using playwright CLI</span>, open up [target URL / application] and [describe your step-by-step task in plain language]
+
+<span class="cm">-- Real-world example from session --</span>
+Using playwright CLI, open up Google search and find me pictures of happy puppies.
+
+<span class="cm">-- Enterprise example --</span>
+Using playwright CLI, go to [your internal tool], authenticate, navigate to [specific section], and [complete multi-step data entry task].</div>
+        <div class="prompt-context">Playwright CLI is the gold standard for AI browser automation. Install it first, then restart Claude Code. Be specific with steps — the more vague the instruction, the more likely it opens a second browser window. ⚠️ Always supervise delete operations.</div>
+      </div>
+
+      <!-- PROMPT 4 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #4 — Update CLAUDE.md Voice &amp; Tone</span>
+          <span class="prompt-badge">CLAUDE.md Edit</span>
+        </div>
+        <div class="prompt-body"><span class="kw">Can you update the CLAUDE.md</span> to have Claude respond like <span class="str">[persona / style guide]</span> in Claude Code.
+
+<span class="cm">-- Example from session --</span>
+Can you update the CLAUDE.md to have Claude respond like Douglas Adams / Hitchhiker's Guide to the Galaxy in Claude Code.
+
+<span class="cm">-- Practical enterprise version --</span>
+Can you update the CLAUDE.md to adopt a concise, technical tone — no filler, no summaries of what was just done, bullet points preferred over paragraphs.</div>
+        <div class="prompt-context">This shows how easy it is to change Claude's behavior via CLAUDE.md. The voice change kicks in from the next response. To see it take effect immediately, start a new conversation or refresh context.</div>
+      </div>
+
+      <!-- PROMPT 5 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #5 — Documentation Health Check</span>
+          <span class="prompt-badge">Audit Prompt</span>
+        </div>
+        <div class="prompt-body"><span class="kw">How well is my repo documented?</span> Can you check my <span class="str">architecture.md</span> [or design.md, README, etc.]
+
+<span class="cm">-- Extended version --</span>
+Read design.md and architecture.mmd. Summarize: what decisions are documented, what's missing, and what the current architecture looks like based on the diagram.</div>
+        <div class="prompt-context">Use this at the start of any new session to instantly orient Claude to what was previously built and decided. This is the "table of contents" for your AI — it scans the index instead of the full codebase.</div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════════ SECTION 6 -->
+    <section id="playwright">
+      <div class="section-eyebrow eyebrow-orange">🎭 Section 06</div>
+      <h2 class="section-title">Playwright CLI — AI Browser Automation via SKILLS</h2>
+      <p class="section-lead">
+        Microsoft's <code>@playwright/cli</code> package exposes 60+ browser-automation
+        commands as <strong>Claude Code SKILLS</strong> — the recommended path for coding agents
+        in 2026. Install once, run <code>playwright-cli install --skills</code>, then just
+        describe what you want done in the browser.
+      </p>
+
+      <div class="callout callout-orange" style="margin-bottom:1.5rem">
+        <div class="callout-icon">🛑</div>
+        <div class="callout-body">
+          <h4>CLI vs MCP — When to Use Which (per Microsoft's README)</h4>
+          <p>
+            <strong>Playwright CLI</strong> (<code>@playwright/cli</code>) — recommended for coding agents.
+            Token-efficient: avoids loading large tool schemas and verbose accessibility trees into the model context.
+            Exposed as <strong>SKILLS</strong>, so Claude invokes concise, purpose-built commands instead of negotiating an MCP tool surface.
+            Best fit for high-throughput coding agents balancing browser work with large codebases inside limited context windows.
+          </p>
+          <p style="margin-top:.5rem;">
+            <strong>Playwright MCP</strong> (<code>@playwright/mcp</code>) — still relevant for specialized agentic loops that benefit from persistent state, rich introspection, and iterative reasoning over page structure: exploratory automation, self-healing tests, long-running autonomous workflows where continuous browser context outweighs token cost.
+          </p>
+          <p style="margin-top:.5rem;">
+            Don't confuse either with <code>@playwright/test</code> — that's the <strong>test runner</strong> for human-authored <code>.spec.ts</code> files, used by CI, not by AI agents.
+          </p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Install the Playwright CLI globally</h4>
+            <p>Run <code>npm install -g @playwright/cli@latest</code>. Requires Node.js 18+. Supports Chromium, Firefox, and WebKit.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Install the SKILLS into Claude Code</h4>
+            <p>Run <code>playwright-cli install --skills</code> — this drops Claude Code skill files into <code>.claude/skills/</code> so Claude knows how to invoke the CLI's 60+ commands. Restart Claude Code after install.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Try a quick smoke test</h4>
+            <pre style="background:var(--gray-900); color:#e2e8f0; padding:1rem; border-radius:8px; font-family:'JetBrains Mono',monospace; font-size:.8rem; overflow-x:auto; margin-top:.5rem;">playwright-cli open https://demo.playwright.dev/todomvc/ --headed
+playwright-cli type "Buy groceries"
+playwright-cli press Enter
+playwright-cli screenshot</pre>
+            <p style="margin-top:.6rem;">Use <code>-s=&lt;name&gt;</code> for multi-session management, <code>playwright-cli show</code> for the visual dashboard.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Give step-by-step instructions in Claude Code</h4>
+            <p>The more specific your steps, the more reliably Claude executes them via the CLI. Vague instructions (like "do the task") lead to unexpected behavior — like opening a second browser window instead of reusing the existing one.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Run in the background — attend only for deletes</h4>
+            <p>The CLI runs headlessly while you do other work. <strong>One major caution:</strong> always supervise delete operations. Claude cannot undo a deletion in an external system. Watch it on its first run through any new workflow.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h4>Use for documentation screenshot captures</h4>
+            <p>Point the CLI at your running app, have it take screenshots of key workflows, and pass those to Claude to auto-generate documentation or SOPs — zero manual screen capture needed. PDF export, video, and trace recording are also built in.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid card-grid-2" style="margin-top:1.5rem">
+        <div class="callout callout-green">
+          <div class="callout-icon">✅</div>
+          <div class="callout-body">
+            <h4>Great Use Cases</h4>
+            <p>Multi-step data entry · Domain-wide admin tasks · Screenshot-based documentation · Repetitive form workflows · Internal tool navigation · Scope collection · Network mocking · Trace recording</p>
+          </div>
+        </div>
+        <div class="callout callout-orange">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <h4>Always Supervise</h4>
+            <p>Any task involving <strong>delete, remove, or destroy</strong> in the browser — watch the first run. Claude can misidentify the target. Deletions in external systems are irreversible.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-green" style="margin-top:1rem">
+        <div class="callout-icon">📚</div>
+        <div class="callout-body">
+          <h4>Official 2026 Documentation</h4>
+          <p>
+            Playwright CLI repo: <a href="https://github.com/microsoft/playwright-cli" target="_blank" rel="noopener">github.com/microsoft/playwright-cli</a> ·
+            Playwright MCP (sibling project): <a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">github.com/microsoft/playwright-mcp</a> ·
+            Claude Code skills: <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">code.claude.com/docs/en/skills</a>.
+            <br/><em>Latest CLI version: v0.1.9 (Apr 25, 2026), Apache-2.0.</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════════ SECTION 7 — CODEX -->
+    <section id="codex">
+      <div class="section-eyebrow eyebrow-purple">🤖 Section 07</div>
+      <h2 class="section-title">OpenAI Codex CLI &amp; AGENTS.md</h2>
+      <p class="section-lead">
+        Codex CLI is OpenAI's terminal coding agent — comparable in scope to Claude Code,
+        with its own hooks system and the <code>AGENTS.md</code> convention (now stewarded
+        by the Linux Foundation's Agentic AI Foundation and read by 20+ tools including
+        Cursor, Copilot, Jules, Aider, Devin, Amp, Windsurf, Zed, and Gemini CLI).
+      </p>
+
+      <h3 style="font-size:1.1rem; font-weight:800; margin: 1.5rem 0 .75rem; color: var(--gray-900);">Codex Hooks (stable in 2026)</h3>
+
+      <table class="hook-table">
+        <thead>
+          <tr>
+            <th>Hook Name</th>
+            <th>When It Fires</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="hook-name">SessionStart</span></td>
+            <td>New Codex session (<code>startup|resume|clear</code>)</td>
+            <td>Inject context, set env vars</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">UserPromptSubmit</span></td>
+            <td>You hit Enter on a message</td>
+            <td>Pre-flight checks, intent capture</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">PreToolUse</span></td>
+            <td>Before <code>apply_patch</code>, Bash, MCP tools</td>
+            <td>Block via <code>permissionDecision</code> or exit 2</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">PermissionRequest</span></td>
+            <td>When Codex asks for elevated permission</td>
+            <td>Auto-approve/deny common patterns</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">PostToolUse</span></td>
+            <td>After a tool call completes</td>
+            <td>Audit log, doc updates, secret scans</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">Stop</span></td>
+            <td>Codex finishes its response</td>
+            <td>Final breadcrumbs, format/lint</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-blue" style="margin-top:1.5rem">
+        <div class="callout-icon">⚙️</div>
+        <div class="callout-body">
+          <h4>Where Codex Hooks Live</h4>
+          <p>
+            Priority order: <code>~/.codex/hooks.json</code> → <code>~/.codex/config.toml</code> <code>[hooks]</code> table → <code>&lt;repo&gt;/.codex/hooks.json</code> (trust required) → <code>&lt;repo&gt;/.codex/config.toml</code>.
+            Enable with <code>[features] codex_hooks = true</code>. Schema: <em>Event → matcher (regex) → handlers[]</em>.
+            Only <code>type = "command"</code> is supported today (prompt/agent are parsed but skipped). Handler fields: <code>command</code>, <code>timeout</code> (default 600s), <code>statusMessage</code>.
+            Stdin/stdout JSON contract mirrors Claude Code; exit code <strong>2 blocks</strong> with stderr as the reason.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.1rem; font-weight:800; margin: 1.5rem 0 .75rem; color: var(--gray-900);">AGENTS.md — The Cross-Tool Convention</h3>
+
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <div class="card-icon card-icon-purple">📜</div>
+          <h3>What It Is</h3>
+          <p>Plain Markdown — no required fields. "A README for agents." Common sections: project overview, build/test commands, code style, testing, security, commit/PR guidelines, deployment.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-purple">🌳</div>
+          <h3>Codex's Hierarchy</h3>
+          <p>Cascades: <code>~/.codex/AGENTS.md</code> (global) → walks from project root down to cwd, concatenating each level. At each dir, checks <strong>AGENTS.override.md</strong>, <strong>AGENTS.md</strong>, <strong>TEAM_GUIDE.md</strong>, <strong>.agents.md</strong> in order. Closest file to the edited file wins; explicit chat prompts override everything.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-orange" style="margin-top:1.5rem">
+        <div class="callout-icon">🤝</div>
+        <div class="callout-body">
+          <h4>AGENTS.md vs CLAUDE.md (the practical answer)</h4>
+          <p>
+            Codex reads AGENTS.md natively and does <strong>not</strong> read CLAUDE.md.
+            Claude Code prefers CLAUDE.md and (per multiple 2026 community guides) falls back to AGENTS.md when no CLAUDE.md is present — though native auto-load of AGENTS.md by Claude Code remained an open feature request as of early 2026, so behavior depends on your Claude Code version.
+            <strong>Practical pattern:</strong> ship one canonical <code>AGENTS.md</code> for the team, add a thin <code>CLAUDE.md</code> only for Claude-specific overrides. Gemini CLI lets you point at both via its <code>context.fileName</code> array (see Section 08).
+          </p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.1rem; font-weight:800; margin: 1.5rem 0 .75rem; color: var(--gray-900);">Codex CLI Tips for 2026</h3>
+
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <h3 style="color:var(--purple)">Approval Modes</h3>
+          <p style="font-size:.88rem;"><code>--ask-for-approval</code> / <code>-a</code> takes <code>untrusted</code>, <code>on-request</code>, or <code>never</code>. Set as <code>approval_policy</code> in <code>config.toml</code>. Granular policies: <code>sandbox_approval</code>, <code>rules</code>, <code>mcp_elicitations</code>, <code>request_permissions</code>, <code>skill_approval</code>.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--purple)">Sandbox Levels</h3>
+          <p style="font-size:.88rem;"><code>--sandbox</code> takes <code>read-only</code>, <code>workspace-write</code>, or <code>danger-full-access</code>. Pair with approval mode for layered safety.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--purple)"><code>--full-auto</code> &amp; <code>--yolo</code></h3>
+          <p style="font-size:.88rem;"><code>--full-auto</code> (recommended low-friction preset) = workspace-write + on-request approvals. <code>--dangerously-bypass-approvals-and-sandbox</code> aliased as <code>--yolo</code> is for hardened/throwaway environments only.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--purple)"><code>--ephemeral</code></h3>
+          <p style="font-size:.88rem;">Skips persisting session files — pair with <code>codex exec</code> for one-shot CI / agent-orchestration calls. Resume prior sessions with <code>codex resume</code>; land cloud diffs with <code>codex apply</code>.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--purple)">MCP Integration</h3>
+          <p style="font-size:.88rem;"><code>[mcp_servers.&lt;id&gt;]</code> in <code>config.toml</code> supports stdio + HTTP-streamable with OAuth, env vars, and tool allow/denylists. Manage interactively with <code>codex mcp</code>.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--purple)">Multi-Model</h3>
+          <p style="font-size:.88rem;"><code>-m/--model</code> overrides the default; <code>model_provider</code> lets you point at non-OpenAI providers; <code>[features] multi_agent = true</code> enables multi-agent orchestration.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-green" style="margin-top:1.5rem">
+        <div class="callout-icon">📚</div>
+        <div class="callout-body">
+          <h4>Official 2026 Documentation</h4>
+          <p>
+            Repo: <a href="https://github.com/openai/codex" target="_blank" rel="noopener">github.com/openai/codex</a> ·
+            Hooks: <a href="https://developers.openai.com/codex/hooks" target="_blank" rel="noopener">developers.openai.com/codex/hooks</a> ·
+            Config reference: <a href="https://developers.openai.com/codex/config-reference" target="_blank" rel="noopener">developers.openai.com/codex/config-reference</a> ·
+            CLI reference: <a href="https://developers.openai.com/codex/cli/reference" target="_blank" rel="noopener">developers.openai.com/codex/cli/reference</a> ·
+            AGENTS.md spec: <a href="https://agents.md" target="_blank" rel="noopener">agents.md</a> ·
+            AGENTS.md in Codex: <a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener">developers.openai.com/codex/guides/agents-md</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════════ SECTION 8 — GEMINI -->
+    <section id="gemini">
+      <div class="section-eyebrow eyebrow-blue">✨ Section 08</div>
+      <h2 class="section-title">Gemini CLI &amp; GEMINI.md</h2>
+      <p class="section-lead">
+        Google's Gemini CLI ships with full hook support, MCP integration, and a generous
+        free tier (1,000 OAuth requests/day on Gemini 3 with 1M-token context). Worth
+        keeping in your toolbox even if Claude Code or Codex is your primary harness.
+      </p>
+
+      <h3 style="font-size:1.1rem; font-weight:800; margin: 1.5rem 0 .75rem; color: var(--gray-900);">Install &amp; Auth</h3>
+
+      <pre style="background:var(--gray-900); color:#e2e8f0; padding:1rem; border-radius:8px; font-family:'JetBrains Mono',monospace; font-size:.85rem; overflow-x:auto;">npm install -g @google/gemini-cli      <span style="color:#64748b"># primary</span>
+brew install gemini-cli                 <span style="color:#64748b"># macOS</span>
+npx @google/gemini-cli                  <span style="color:#64748b"># zero-install</span></pre>
+
+      <p style="font-size:.9rem; color:var(--gray-600); margin-top:.75rem;">
+        Three auth modes: <strong>Google OAuth</strong> (free — 60 req/min, 1,000/day, Gemini 3 with 1M-token context),
+        <strong>Gemini API key</strong> (1,000/day free), and <strong>Vertex AI</strong> for enterprise.
+      </p>
+
+      <h3 style="font-size:1.1rem; font-weight:800; margin: 1.75rem 0 .75rem; color: var(--gray-900);">Gemini Hooks</h3>
+
+      <table class="hook-table">
+        <thead>
+          <tr>
+            <th>Hook Name</th>
+            <th>When It Fires</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="hook-name">BeforeTool</span></td>
+            <td>Before any tool call (regex matcher on tool name)</td>
+            <td>Block <code>--no-verify</code>, <code>rm -rf</code>, secret-bearing diffs</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">AfterTool</span></td>
+            <td>After tool call completes</td>
+            <td>Audit, doc sync, post-edit lint</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">BeforeModel</span> / <span class="hook-name">AfterModel</span></td>
+            <td>Around the model call itself</td>
+            <td>Prompt rewrites, response telemetry</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">BeforeToolSelection</span></td>
+            <td>Before Gemini picks which tool to call</td>
+            <td>Constrain tool choice based on context</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">BeforeAgent</span> / <span class="hook-name">AfterAgent</span></td>
+            <td>Around subagent invocations</td>
+            <td>Multi-agent orchestration</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">SessionStart</span> / <span class="hook-name">SessionEnd</span></td>
+            <td>Session lifecycle</td>
+            <td>Init, cleanup, daily logs</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">Notification</span></td>
+            <td>UI notification fires</td>
+            <td>Route to desktop/Slack</td>
+          </tr>
+          <tr>
+            <td><span class="hook-name">PreCompress</span></td>
+            <td>Before transcript compaction</td>
+            <td>Persist state pre-summarize</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-blue" style="margin-top:1.5rem">
+        <div class="callout-icon">⚙️</div>
+        <div class="callout-body">
+          <h4>Configuration</h4>
+          <p>
+            Configure in <code>~/.gemini/settings.json</code> (user) or <code>.gemini/settings.json</code> (project); extensions can also contribute hooks. MCP tools match the pattern <code>mcp_&lt;server&gt;_&lt;tool&gt;</code>; regex like <code>read_.*</code> works.
+          </p>
+          <pre style="background:var(--gray-900); color:#e2e8f0; padding:1rem; border-radius:8px; font-family:'JetBrains Mono',monospace; font-size:.78rem; overflow-x:auto; margin-top:.6rem;">{
+  "hooks": {
+    "BeforeTool": [{
+      "matcher": "run_shell_command",
+      "sequential": true,
+      "hooks": [{
+        "type": "command",
+        "command": "node ./scripts/guard.js",
+        "timeout": 60000,
+        "name": "secrets-guard"
+      }]
+    }]
+  }
+}</pre>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.1rem; font-weight:800; margin: 1.75rem 0 .75rem; color: var(--gray-900);">GEMINI.md — Hierarchical Project Memory</h3>
+
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <div class="card-icon card-icon-blue">🌳</div>
+          <h3>Hierarchy</h3>
+          <p>1. <code>~/.gemini/GEMINI.md</code> (global) → 2. project root <code>./GEMINI.md</code> → walks down to CWD → 3. subdirectory <code>./src/GEMINI.md</code> etc., loaded just-in-time when tools touch those paths.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-blue">🔗</div>
+          <h3>@-Imports</h3>
+          <p>Modularize via <code>@path/file.md</code> imports. Inspect with <code>/memory show</code>, reload with <code>/memory refresh</code>, append on the fly with <code>/memory add &lt;text&gt;</code>.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-purple" style="margin-top:1.5rem">
+        <div class="callout-icon">♻️</div>
+        <div class="callout-body">
+          <h4>Cross-Agent Memory Trick</h4>
+          <p>
+            Set <code>"context": {"fileName": ["AGENTS.md","GEMINI.md","CLAUDE.md"]}</code> in <code>settings.json</code> and Gemini CLI will load <em>all</em> of them — so a single <code>AGENTS.md</code> can serve Claude Code, Codex, <em>and</em> Gemini without duplication.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.1rem; font-weight:800; margin: 1.75rem 0 .75rem; color: var(--gray-900);">Gemini CLI Tips for 2026</h3>
+
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <h3 style="color:var(--blue)">Sandboxing</h3>
+          <p style="font-size:.88rem;">Enable via <code>settings.json</code> or <code>--sandbox</code>; uses Docker / Podman / macOS Seatbelt. Pair with the trusted-folders policy for safe <code>run_shell_command</code> usage.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--blue)">Checkpointing</h3>
+          <p style="font-size:.88rem;"><code>/chat save &lt;tag&gt;</code> and <code>/chat resume &lt;tag&gt;</code> snapshot conversations. Auto-checkpoints fire before file edits — recover with <code>/restore</code>.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--blue)">Free Tier Is Huge</h3>
+          <p style="font-size:.88rem;">1,000 OAuth requests/day on Gemini 3 with 1M-token context — use it for whole-repo summarization where Claude/Codex would burn tokens.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--blue)">Multimodal Native</h3>
+          <p style="font-size:.88rem;">Drag images/PDFs into the TUI — Gemini ingests them natively, unlike most coding CLIs. Great for "describe this screenshot" workflows.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--blue)">Headless / CI</h3>
+          <p style="font-size:.88rem;"><code>gemini -p "&lt;prompt&gt;" --yolo</code> for non-interactive scripting. Pairs with the official GitHub Action for PR review and issue triage.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--blue)">Hook Tip</h3>
+          <p style="font-size:.88rem;">Add a <code>BeforeTool</code> matcher on <code>run_shell_command</code> to block <code>--no-verify</code>, <code>rm -rf</code>, or secret-bearing diffs (Google's own example pattern).</p>
+        </div>
+      </div>
+
+      <div class="callout callout-green" style="margin-top:1.5rem">
+        <div class="callout-icon">📚</div>
+        <div class="callout-body">
+          <h4>Official 2026 Documentation</h4>
+          <p>
+            Repo: <a href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener">github.com/google-gemini/gemini-cli</a> ·
+            Hooks reference: <a href="https://geminicli.com/docs/hooks/reference/" target="_blank" rel="noopener">geminicli.com/docs/hooks/reference/</a> ·
+            GEMINI.md guide: <a href="https://geminicli.com/docs/cli/gemini-md/" target="_blank" rel="noopener">geminicli.com/docs/cli/gemini-md/</a> ·
+            Settings: <a href="https://geminicli.com/docs/cli/settings/" target="_blank" rel="noopener">geminicli.com/docs/cli/settings/</a> ·
+            Google blog: <a href="https://developers.googleblog.com/tailor-gemini-cli-to-your-workflow-with-hooks/" target="_blank" rel="noopener">Tailor Gemini CLI with hooks</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════════ SECTION 9 -->
+    <section id="tools">
+      <div class="section-eyebrow eyebrow-blue">🛠 Section 09</div>
+      <h2 class="section-title">Supporting Tools &amp; Features</h2>
+      <p class="section-lead">Other tools mentioned in the session worth knowing about.</p>
+
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div class="tool-name">Planning Mode</div>
+          <div class="tool-desc">Activates an agentic planning loop that asks clarifying questions before executing. Use for any non-trivial task to reduce surprises.</div>
+          <div class="tool-cmd">/plan</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Ultra Plan</div>
+          <div class="tool-desc">Web-based planning mode that opens a Claude.ai session, does code analysis in the cloud, and returns a refined plan. Hands-off.</div>
+          <div class="tool-cmd">/ultraplan</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Mermaid (.mmd)</div>
+          <div class="tool-desc">Plain-text diagram language. AI tools read it natively. Use for architecture diagrams — a <code>.mmd</code> file is the architecture index.</div>
+          <div class="tool-cmd">architecture.mmd</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Markdown (.md)</div>
+          <div class="tool-desc">Plain text with lightweight markup. Easier for AI to read than Word/PDF. Use for all documentation files — design.md, CLAUDE.md, README.md.</div>
+          <div class="tool-cmd">.md files</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Claude Code Guide</div>
+          <div class="tool-desc">Built-in web search that triggers when you ask Claude about Claude Code — automatically fetches current documentation from the web.</div>
+          <div class="tool-cmd">Auto-triggered</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">browser-use</div>
+          <div class="tool-desc">Alternative browser automation tool to Playwright. Similar capabilities, may require API keys. Playwright remains the recommended starting point.</div>
+          <div class="tool-cmd">Alternative</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════════ SECTION 10 -->
+    <section id="philosophy">
+      <div class="section-eyebrow eyebrow-purple">💭 Section 10</div>
+      <h2 class="section-title">The Core Philosophy</h2>
+      <p class="section-lead">
+        The mental models behind this entire documentation approach — internalize these and
+        the "how" becomes obvious.
+      </p>
+
+      <div class="philosophy-grid">
+        <div class="philosophy-card accent-green">
+          <div class="philosophy-quote">"Leave breadcrumbs back to grandma's house."</div>
+          <div class="philosophy-explain">Every decision logged is a breadcrumb. Future you — human or AI — follows those breadcrumbs instead of reverse-engineering the codebase from scratch.</div>
+        </div>
+        <div class="philosophy-card accent-blue">
+          <div class="philosophy-quote">"The architecture diagram is the table of contents for the AI."</div>
+          <div class="philosophy-explain">Opening a book at a random page vs. reading the table of contents first. architecture.mmd is that table of contents — Claude reads the index, not every page.</div>
+        </div>
+        <div class="philosophy-card accent-orange">
+          <div class="philosophy-quote">"Future Claude needs to know what past Claude decided."</div>
+          <div class="philosophy-explain">Every new conversation is a clean slate. Without design.md and architecture.mmd, the next Claude session has no memory of why things are the way they are.</div>
+        </div>
+        <div class="philosophy-card accent-purple">
+          <div class="philosophy-quote">"Hooks are deterministic guardrails. CLAUDE.md is a guideline."</div>
+          <div class="philosophy-explain">Important rules go in hooks. Preferences go in CLAUDE.md. Hooks interrupt execution and cannot be skipped. CLAUDE.md can be deprioritized under context pressure.</div>
+        </div>
+        <div class="philosophy-card accent-green" style="grid-column: span 2">
+          <div class="philosophy-quote">"Document as you build, not after."</div>
+          <div class="philosophy-explain">The entire hook-based system exists because humans (and their AI tools) don't document retroactively. Hooks turn documentation into an automatic side effect of building — like a receipt being printed when you make a purchase. You don't have to remember to ask for it.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════ QUICK REFERENCE -->
+    <section id="quickref">
+      <div class="quick-ref">
+        <h2>⚡ Quick Reference</h2>
+        <p class="quick-ref-sub">Everything you need at a glance — bookmark this section.</p>
+        <div class="qr-grid">
+          <div class="qr-col">
+            <h4>Claude Code Hook Cheat Sheet</h4>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>Stop</code> — fires when Claude finishes. Best for logging decisions with full context.</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>UserPromptSubmit</code> — fires on your message. Best for capturing intent.</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>PostToolUse</code> — fires after file edits. Best for diagram updates.</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>SessionStart</code> — fires on session open. Best for context loading.</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>PreToolUse</code> — fires before file edits. Best for safety checks &amp; permission gates.</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Names are <strong>PascalCase</strong>. Exit code <strong>2</strong> blocks; stderr → Claude. <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener" style="color:var(--green-400);">Full docs ↗</a></span>
+            </div>
+
+            <h4 style="margin-top:1.5rem">Files to Create</h4>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>CLAUDE.md</code> — project system prompt, rules, persona</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>docs/design.md</code> — design decision log (auto-updated)</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>architecture.mmd</code> — file/function map (auto-updated)</span>
+            </div>
+          </div>
+          <div class="qr-col">
+            <h4>Mental Models</h4>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Hooks = deterministic guardrails (always run)</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>CLAUDE.md = behavioral guideline (can be deprioritized)</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>architecture.mmd = AI's table of contents</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>design.md = breadcrumbs for future sessions</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>AI is non-deterministic → static index removes variance</span>
+            </div>
+
+            <h4 style="margin-top:1.5rem">Playwright Cautions</h4>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Install + restart before first use</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Be specific with steps — vague = unexpected behavior</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Always supervise any delete/remove operation</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Runs headlessly — no need to babysit non-destructive tasks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">AI Documentation Guide</div>
+  <p>From the workshop follow-up session. The goal: give you the tools to document <span class="footer-accent">as you build</span>, not after.</p>
+  <p style="margin-top:.5rem; color: var(--gray-600); font-size:.8rem;">
+    Topics: Claude Code Hooks · CLAUDE.md · design.md · architecture.mmd · Playwright CLI + SKILLS · Codex &amp; AGENTS.md · Gemini CLI &amp; GEMINI.md · Planning Mode
+  </p>
+</footer>
+
+<script>
+  // Copy button functionality
+  document.querySelectorAll('.prompt-card').forEach(card => {
+    const header = card.querySelector('.prompt-header');
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.onclick = () => {
+      const body = card.querySelector('.prompt-body').innerText;
+      navigator.clipboard.writeText(body).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    };
+    header.appendChild(btn);
+  });
+
+  // Smooth active state for TOC
+  const sections = document.querySelectorAll('section[id]');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(l => l.style.color = '');
+        const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+        if (active) active.style.color = 'var(--green-600)';
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

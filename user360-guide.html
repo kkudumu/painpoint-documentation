@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User 360 — Single Source of Truth for IT Teams</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────────── */
+    :root {
+      --green-50:  #f0fdf7;
+      --green-100: #dcfcec;
+      --green-200: #aaface;
+      --green-400: #34d399;
+      --green-500: #10b981;
+      --green-600: #02a95c;
+      --green-700: #027a42;
+      --green-800: #015c32;
+      --orange:    #f97316;
+      --orange-lt: #fff7ed;
+      --blue:      #2563eb;
+      --blue-lt:   #eff6ff;
+      --purple:    #7c3aed;
+      --purple-lt: #f5f3ff;
+      --gray-50:   #f9fafb;
+      --gray-100:  #f3f4f6;
+      --gray-200:  #e5e7eb;
+      --gray-300:  #d1d5db;
+      --gray-400:  #9ca3af;
+      --gray-500:  #6b7280;
+      --gray-600:  #4b5563;
+      --gray-700:  #374151;
+      --gray-800:  #1f2937;
+      --gray-900:  #111827;
+      --white:     #ffffff;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,.07), 0 2px 4px -1px rgba(0,0,0,.05);
+      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,.08), 0 4px 10px -2px rgba(0,0,0,.05);
+      --shadow-xl: 0 20px 40px -4px rgba(0,0,0,.10), 0 8px 16px -4px rgba(0,0,0,.06);
+      --radius:    12px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green-600); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .875em;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      padding: 2px 7px;
+    }
+
+    /* ─── NAVIGATION ────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: .6rem;
+      font-weight: 800; font-size: 1.1rem; color: var(--gray-900);
+    }
+    .nav-brand .dot {
+      width: 10px; height: 10px; background: var(--green-600);
+      border-radius: 50%; display: inline-block;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; font-size: .875rem; font-weight: 600; }
+    .nav-links a { color: var(--gray-600); transition: color .2s; }
+    .nav-links a:hover { color: var(--green-600); text-decoration: none; }
+    .nav-cta {
+      background: var(--green-600); color: var(--white) !important;
+      padding: .45rem 1.1rem; border-radius: 50px;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--green-700) !important; transform: translateY(-1px); }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(160deg, #f0fdf7 0%, #ffffff 50%, #eff6ff 100%);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 6rem 2rem 5rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(2,169,92,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(37,99,235,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--green-100); color: var(--green-700);
+      border: 1px solid var(--green-200); border-radius: 50px;
+      padding: .35rem 1rem; font-size: .8rem; font-weight: 700;
+      letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero-badge svg { width: 14px; height: 14px; }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.15; color: var(--gray-900); margin-bottom: 1.2rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--green-600); }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--gray-600);
+      max-width: 660px; margin-bottom: 2.5rem; font-weight: 500;
+    }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+    .meta-chip { display: flex; align-items: center; gap: .45rem; font-size: .875rem; font-weight: 600; color: var(--gray-600); }
+    .meta-chip .icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: .9rem;
+    }
+    .icon-green  { background: var(--green-100); }
+    .icon-orange { background: var(--orange-lt); }
+    .icon-blue   { background: var(--blue-lt);   }
+    .icon-purple { background: var(--purple-lt); }
+
+    /* ─── PROGRESS BAR ──────────────────────────────────────────── */
+    .progress-section { background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 2rem; }
+    .progress-inner { max-width: 1140px; margin: 0 auto; }
+    .progress-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .75rem; }
+    .progress-label { font-weight: 700; font-size: 1rem; color: var(--gray-800); }
+    .progress-count { font-size: .875rem; color: var(--gray-500); font-weight: 600; }
+    .progress-track { height: 12px; background: var(--gray-100); border-radius: 50px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--green-600), var(--green-400));
+      border-radius: 50px; width: 0;
+      animation: fillBar 1.6s cubic-bezier(.4,0,.2,1) .3s forwards;
+    }
+    @keyframes fillBar { to { width: 78%; } }
+    .progress-milestones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+    .milestone { display: flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--gray-500); }
+    .milestone.done { color: var(--green-600); }
+    .milestone .check {
+      width: 18px; height: 18px; border-radius: 50%; background: var(--gray-200);
+      display: flex; align-items: center; justify-content: center; font-size: .6rem;
+    }
+    .milestone.done .check { background: var(--green-600); color: white; }
+
+    /* ─── LAYOUT ────────────────────────────────────────────────── */
+    .page {
+      max-width: 1140px; margin: 0 auto; padding: 4rem 2rem;
+      display: grid; grid-template-columns: 260px 1fr; gap: 3rem; align-items: start;
+    }
+
+    /* ─── SIDEBAR TOC ───────────────────────────────────────────── */
+    .sidebar { position: sticky; top: 84px; }
+    .toc-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm);
+    }
+    .toc-title { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 1rem; }
+    .toc-list { list-style: none; }
+    .toc-list li { margin-bottom: .15rem; }
+    .toc-list a {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .4rem .6rem; border-radius: 8px;
+      font-size: .875rem; font-weight: 600; color: var(--gray-600);
+      transition: background .15s, color .15s;
+    }
+    .toc-list a:hover { background: var(--green-50); color: var(--green-600); text-decoration: none; }
+    .toc-list .toc-num { font-size: .7rem; font-weight: 800; color: var(--gray-300); width: 18px; flex-shrink: 0; }
+    .toc-divider { height: 1px; background: var(--gray-100); margin: .75rem 0; }
+
+    /* ─── MAIN CONTENT ──────────────────────────────────────────── */
+    .main > section { margin-bottom: 4rem; }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .75rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; margin-bottom: .6rem;
+    }
+    .eyebrow-green  { color: var(--green-600); }
+    .eyebrow-orange { color: var(--orange); }
+    .eyebrow-blue   { color: var(--blue); }
+    .eyebrow-purple { color: var(--purple); }
+    .section-title {
+      font-family: 'DM Serif Display', serif; font-size: 1.9rem;
+      color: var(--gray-900); line-height: 1.2; margin-bottom: .75rem;
+    }
+    .section-lead {
+      font-size: 1.05rem; color: var(--gray-600);
+      max-width: 680px; margin-bottom: 2rem; font-weight: 500;
+    }
+
+    /* ─── CARDS ─────────────────────────────────────────────────── */
+    .card-grid { display: grid; gap: 1.25rem; }
+    .card-grid-2 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .card-grid-3 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg); padding: 1.5rem;
+      box-shadow: var(--shadow-sm); transition: box-shadow .2s, transform .2s;
+    }
+    .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1rem; }
+    .card-icon-green  { background: var(--green-100); }
+    .card-icon-orange { background: var(--orange-lt); }
+    .card-icon-blue   { background: var(--blue-lt);   }
+    .card-icon-purple { background: var(--purple-lt); }
+    .card h3 { font-size: 1rem; font-weight: 800; color: var(--gray-900); margin-bottom: .4rem; }
+    .card p { font-size: .9rem; color: var(--gray-600); line-height: 1.6; }
+    .card-tag {
+      display: inline-block; font-size: .7rem; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: .2rem .55rem; border-radius: 50px; margin-top: .8rem;
+    }
+    .tag-green  { background: var(--green-100);  color: var(--green-700); }
+    .tag-orange { background: var(--orange-lt);  color: #b45309; }
+    .tag-blue   { background: var(--blue-lt);    color: var(--blue); }
+    .tag-purple { background: var(--purple-lt);  color: var(--purple); }
+
+    /* ─── ARCHITECTURE DIAGRAM ──────────────────────────────────── */
+    .arch-diagram {
+      background: var(--gray-900); border-radius: var(--radius-xl);
+      padding: 2.5rem 2rem; margin: 2rem 0;
+      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    }
+    .arch-row { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .arch-node {
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius); padding: .75rem 1.25rem;
+      text-align: center; min-width: 110px;
+    }
+    .arch-node .node-icon { font-size: 1.4rem; display: block; margin-bottom: .25rem; }
+    .arch-node .node-label { font-size: .8rem; font-weight: 700; color: rgba(255,255,255,.9); }
+    .arch-node .node-sub { font-size: .7rem; color: rgba(255,255,255,.4); margin-top: .15rem; }
+    .arch-node.highlight { border-color: var(--green-400); background: rgba(2,169,92,.1); }
+    .arch-node.highlight .node-label { color: var(--green-400); }
+    .arch-arrow {
+      color: var(--green-400); font-size: 1.2rem; font-weight: 800;
+      display: flex; align-items: center;
+    }
+    .arch-label {
+      font-size: .7rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; color: rgba(255,255,255,.35);
+      text-align: center; width: 100%;
+    }
+    .arch-divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent);
+    }
+
+    /* ─── DECISION TABLE ────────────────────────────────────────── */
+    .decision-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .decision-table thead tr { background: var(--gray-800); color: var(--white); }
+    .decision-table th {
+      padding: .75rem 1rem; text-align: left;
+      font-weight: 700; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase;
+    }
+    .decision-table th:first-child { border-radius: 12px 0 0 0; }
+    .decision-table th:last-child  { border-radius: 0 12px 0 0; }
+    .decision-table tbody tr { border-bottom: 1px solid var(--gray-100); transition: background .15s; }
+    .decision-table tbody tr:hover { background: var(--gray-50); }
+    .decision-table td { padding: .85rem 1rem; color: var(--gray-700); vertical-align: top; }
+    .decision-q { font-weight: 700; color: var(--gray-800); font-size: .88rem; }
+    .decision-a { color: var(--green-700); font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
+    .decision-why { font-size: .82rem; color: var(--gray-500); }
+
+    /* ─── PROMPT CARDS ──────────────────────────────────────────── */
+    .prompt-card {
+      background: var(--gray-900); border-radius: var(--radius-lg);
+      overflow: hidden; margin-bottom: 1.5rem; box-shadow: var(--shadow-lg);
+    }
+    .prompt-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 1.25rem; background: var(--gray-800);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .prompt-title { font-size: .8rem; font-weight: 700; color: var(--gray-400); letter-spacing: .04em; text-transform: uppercase; }
+    .prompt-badge { font-size: .7rem; font-weight: 800; padding: .2rem .6rem; border-radius: 50px; background: rgba(2,169,92,.2); color: var(--green-400); }
+    .prompt-body {
+      padding: 1.25rem; font-family: 'JetBrains Mono', monospace;
+      font-size: .875rem; line-height: 1.8; color: #e2e8f0;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .prompt-body .kw  { color: var(--green-400); font-weight: 600; }
+    .prompt-body .str { color: #fbbf24; }
+    .prompt-body .cm  { color: #64748b; }
+    .prompt-context {
+      padding: .9rem 1.25rem; background: rgba(255,255,255,.03);
+      border-top: 1px solid rgba(255,255,255,.06);
+      font-size: .82rem; color: var(--gray-500); font-style: italic;
+    }
+    .copy-btn {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+      color: var(--gray-400); border-radius: 8px; padding: .3rem .75rem;
+      font-size: .75rem; font-weight: 700; cursor: pointer;
+      font-family: 'Nunito', sans-serif; transition: background .15s;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,.15); color: white; }
+
+    /* ─── CALLOUTS ──────────────────────────────────────────────── */
+    .callout { display: flex; gap: 1rem; border-radius: var(--radius); padding: 1.1rem 1.25rem; margin: 1.5rem 0; }
+    .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+    .callout-body h4 { font-size: .9rem; font-weight: 800; margin-bottom: .25rem; }
+    .callout-body p { font-size: .875rem; line-height: 1.6; }
+    .callout-green  { background: var(--green-50);  border: 1px solid var(--green-200);  }
+    .callout-green  .callout-body h4 { color: var(--green-700); }
+    .callout-orange { background: var(--orange-lt); border: 1px solid #fed7aa; }
+    .callout-orange .callout-body h4 { color: #c2410c; }
+    .callout-blue   { background: var(--blue-lt);   border: 1px solid #bfdbfe; }
+    .callout-blue   .callout-body h4 { color: var(--blue); }
+    .callout-purple { background: var(--purple-lt); border: 1px solid #ddd6fe; }
+    .callout-purple .callout-body h4 { color: var(--purple); }
+
+    /* ─── STEPS ─────────────────────────────────────────────────── */
+    .steps { counter-reset: step; }
+    .step { display: flex; gap: 1.25rem; margin-bottom: 1.75rem; position: relative; }
+    .step:not(:last-child)::before {
+      content: ''; position: absolute; left: 20px; top: 44px; bottom: -1.75rem;
+      width: 2px; background: linear-gradient(to bottom, var(--green-200), transparent);
+    }
+    .step-num {
+      counter-increment: step; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--green-600); color: white; font-weight: 800; font-size: .9rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-content h4 { font-size: 1rem; font-weight: 800; color: var(--gray-900); margin-bottom: .35rem; padding-top: .55rem; }
+    .step-content p { font-size: .9rem; color: var(--gray-600); }
+
+    /* ─── PHILOSOPHY ────────────────────────────────────────────── */
+    .philosophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+    .philosophy-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg); padding: 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .philosophy-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .philosophy-card.accent-green::before  { background: var(--green-600); }
+    .philosophy-card.accent-orange::before { background: var(--orange); }
+    .philosophy-card.accent-blue::before   { background: var(--blue); }
+    .philosophy-card.accent-purple::before { background: var(--purple); }
+    .philosophy-quote { font-family: 'DM Serif Display', serif; font-size: 1.1rem; font-style: italic; color: var(--gray-800); line-height: 1.5; margin-bottom: .8rem; }
+    .philosophy-explain { font-size: .85rem; color: var(--gray-500); }
+
+    /* ─── TECH STACK GRID ───────────────────────────────────────── */
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .tool-card {
+      background: var(--white); border: 2px solid var(--gray-200);
+      border-radius: var(--radius); padding: 1.1rem;
+      display: flex; flex-direction: column; gap: .4rem;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .tool-card:hover { border-color: var(--green-400); box-shadow: var(--shadow-md); }
+    .tool-card .tool-name { font-weight: 800; font-size: .95rem; color: var(--gray-900); }
+    .tool-card .tool-desc { font-size: .82rem; color: var(--gray-500); }
+    .tool-card .tool-cmd {
+      font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--green-600);
+      background: var(--green-50); padding: .2rem .5rem; border-radius: 5px;
+      display: inline-block; width: fit-content;
+    }
+
+    /* ─── QUICK REF ─────────────────────────────────────────────── */
+    .quick-ref {
+      background: var(--gray-900); color: var(--white);
+      border-radius: var(--radius-xl); padding: 2.5rem; position: relative; overflow: hidden;
+    }
+    .quick-ref::before {
+      content: ''; position: absolute; top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(2,169,92,.25) 0%, transparent 70%);
+    }
+    .quick-ref h2 { font-family: 'DM Serif Display', serif; font-size: 1.8rem; margin-bottom: .5rem; }
+    .quick-ref-sub { color: var(--gray-400); font-size: .95rem; margin-bottom: 2rem; }
+    .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .qr-col h4 { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--green-400); margin-bottom: .75rem; }
+    .qr-item { display: flex; align-items: flex-start; gap: .6rem; margin-bottom: .6rem; }
+    .qr-item .bullet { width: 6px; height: 6px; border-radius: 50%; background: var(--green-400); margin-top: .55rem; flex-shrink: 0; }
+    .qr-item span { font-size: .875rem; color: var(--gray-300); line-height: 1.5; }
+    .qr-item code { font-family: 'JetBrains Mono', monospace; font-size: .8rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); border-radius: 5px; padding: 1px 6px; color: var(--green-400); }
+
+    /* ─── SECTION DIVIDER ───────────────────────────────────────── */
+    .section-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--gray-200), transparent); margin: 3.5rem 0; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    .footer { background: var(--gray-900); color: var(--gray-400); padding: 3rem 2rem; text-align: center; }
+    .footer-brand { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: .5rem; }
+    .footer p { font-size: .875rem; max-width: 500px; margin: 0 auto .5rem; }
+    .footer-accent { color: var(--green-400); font-weight: 700; }
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-inner > * { animation: fadeUp .5s ease both; }
+    .hero-inner > *:nth-child(1) { animation-delay: .05s; }
+    .hero-inner > *:nth-child(2) { animation-delay: .15s; }
+    .hero-inner > *:nth-child(3) { animation-delay: .25s; }
+    .hero-inner > *:nth-child(4) { animation-delay: .35s; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .page { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .qr-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .arch-row { flex-direction: column; }
+    }
+    @media print {
+      .nav, .sidebar { display: none; }
+      .page { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="dot"></span>
+      User 360 · Source of Truth
+    </div>
+    <ul class="nav-links">
+      <li><a href="#problem">The Problem</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#superpowers">Superpowers</a></li>
+      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#prompts">Prompts</a></li>
+      <li><a href="#quickref" class="nav-cta">Quick Ref</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════ HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="3"/></svg>
+      IT Engineering · AI-Assisted Design Session
+    </div>
+    <h1>Build a User 360 —<br/><em>One Source of Truth</em></h1>
+    <p class="hero-sub">
+      A complete walkthrough of designing an IT user intelligence platform that aggregates Okta,
+      device data, FreshService tickets, and Jira — then uses AI to surface trends, team membership,
+      and a full per-person 360 view. Planned live using Superpowers + Claude Code.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-chip">
+        <div class="icon icon-green">👤</div>
+        Per-Person 360
+      </div>
+      <div class="meta-chip">
+        <div class="icon icon-blue">📊</div>
+        Trend Analytics
+      </div>
+      <div class="meta-chip">
+        <div class="icon icon-orange">🤖</div>
+        Superpowers Planning
+      </div>
+      <div class="meta-chip">
+        <div class="icon icon-purple">☁️</div>
+        AWS + DuckDB
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ PROGRESS -->
+<div class="progress-section">
+  <div class="progress-inner">
+    <div class="progress-header">
+      <span class="progress-label">Your Learning Journey</span>
+      <span class="progress-count">8 sections · 6 architecture decisions · 5 ready-to-use prompts</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <div class="progress-milestones">
+      <div class="milestone done"><div class="check">✓</div> Understand the Problem</div>
+      <div class="milestone done"><div class="check">✓</div> Map the Data Sources</div>
+      <div class="milestone done"><div class="check">✓</div> Run Superpowers Brainstorm</div>
+      <div class="milestone done"><div class="check">✓</div> Key Architecture Decisions</div>
+      <div class="milestone done"><div class="check">✓</div> Data Model (DuckDB on S3)</div>
+      <div class="milestone done"><div class="check">✓</div> Frontend Strategy</div>
+      <div class="milestone"><div class="check"></div> Sub-Agent Implementation</div>
+      <div class="milestone"><div class="check"></div> Ship to IT Team</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ MAIN -->
+<div class="page">
+
+  <!-- ─── SIDEBAR TOC ─────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="toc-card">
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#problem"><span class="toc-num">01</span>The Problem</a></li>
+        <li><a href="#data-map"><span class="toc-num">02</span>Data Source Map</a></li>
+        <li><a href="#insight"><span class="toc-num">03</span>Core Insight</a></li>
+        <li><a href="#superpowers"><span class="toc-num">04</span>Superpowers Workflow</a></li>
+        <li><a href="#decisions"><span class="toc-num">05</span>Architecture Decisions</a></li>
+        <li><a href="#architecture"><span class="toc-num">06</span>System Architecture</a></li>
+        <li><a href="#prompts"><span class="toc-num">07</span>Prompt Library</a></li>
+        <li><a href="#techstack"><span class="toc-num">08</span>Tech Stack</a></li>
+        <li><a href="#philosophy"><span class="toc-num">09</span>Philosophy</a></li>
+        <div class="toc-divider"></div>
+        <li><a href="#quickref"><span class="toc-num">⚡</span>Quick Reference</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN ─────────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- ══════════════════════════════════════════════ SECTION 1 -->
+    <section id="problem">
+      <div class="section-eyebrow eyebrow-green">🎯 Section 01</div>
+      <h2 class="section-title">The Problem — Who Actually Works on What?</h2>
+      <p class="section-lead">
+        In every organization, the HR system is rarely the real source of truth. Engineers
+        sit on multiple teams, reporting lines are dotted not solid, and nobody has a clean
+        map of who works with who. This system fixes that.
+      </p>
+
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <div class="card-icon card-icon-green">🗂️</div>
+          <h3>The HR Data Problem</h3>
+          <p>HR data doesn't reflect reality. A developer may formally report to one manager but spend 80% of their time on a cross-functional team that doesn't exist in any org chart. Nobody knows this until it matters.</p>
+          <span class="card-tag tag-green">Organizational</span>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-blue">🔍</div>
+          <h3>Hidden Teams</h3>
+          <p>Every org has engineers spread across teams in ways that create "hidden teams" — people who work closely together but whose relationship isn't reflected in any system. Ticket patterns, Slack signals, and Jira sprints reveal these relationships.</p>
+          <span class="card-tag tag-blue">Discovery</span>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-orange">🎫</div>
+          <h3>The IT Support Gap</h3>
+          <p>IT teams support everyone but often don't know who they're really supporting — what team someone's on, what projects they're running, what their device history looks like. Every ticket starts from scratch.</p>
+          <span class="card-tag tag-orange">IT Operations</span>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-purple">📡</div>
+          <h3>Signal is Everywhere</h3>
+          <p>The data to answer these questions already exists: Okta logins, device assignments, Slack activity, ticket history, Jira project membership. The problem is it lives in five different systems with no single view.</p>
+          <span class="card-tag tag-purple">Data Aggregation</span>
+        </div>
+      </div>
+
+      <div class="callout callout-green" style="margin-top: 1.5rem">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <h4>The Origin Story</h4>
+          <p>This concept was first built as a mock project between jobs — a single source of truth that pulled from Slack, Okta, Google, and device data to detect actual team membership using AI analysis. The goal: "How likely is this person to be on <em>this</em> team?" — especially for unlabeled cross-functional teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════ SECTION 2 -->
+    <section id="data-map">
+      <div class="section-eyebrow eyebrow-blue">🗺️ Section 02</div>
+      <h2 class="section-title">The User Data Map</h2>
+      <p class="section-lead">
+        Four data sources, one user. The mind map drawn in the session captures exactly what
+        you need to aggregate. Every source links to the user via email as the common identity.
+      </p>
+
+      <!-- Architecture Diagram -->
+      <div class="arch-diagram">
+        <div class="arch-label">Data Sources</div>
+        <div class="arch-row">
+          <div class="arch-node">
+            <span class="node-icon">🔐</span>
+            <div class="node-label">Okta</div>
+            <div class="node-sub">User Profile &amp; Auth</div>
+          </div>
+          <div class="arch-node">
+            <span class="node-icon">💻</span>
+            <div class="node-label">Kandji / MDM</div>
+            <div class="node-sub">Device Management</div>
+          </div>
+          <div class="arch-node">
+            <span class="node-icon">🎫</span>
+            <div class="node-label">FreshService</div>
+            <div class="node-sub">Ticket History</div>
+          </div>
+          <div class="arch-node">
+            <span class="node-icon">📋</span>
+            <div class="node-label">Jira / ClickUp</div>
+            <div class="node-sub">Projects &amp; Sprints</div>
+          </div>
+        </div>
+        <div class="arch-divider"></div>
+        <div class="arch-label">Aggregation Layer</div>
+        <div class="arch-row">
+          <div class="arch-arrow">↓</div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-node highlight" style="min-width: 200px">
+            <span class="node-icon">⚡</span>
+            <div class="node-label">AWS Lambda Sync</div>
+            <div class="node-sub">Nightly batch · Real-time per user</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node highlight" style="min-width: 200px">
+            <span class="node-icon">🗄️</span>
+            <div class="node-label">S3 + DuckDB</div>
+            <div class="node-sub">Columnar data store</div>
+          </div>
+        </div>
+        <div class="arch-divider"></div>
+        <div class="arch-label">Access Layer</div>
+        <div class="arch-row">
+          <div class="arch-node">
+            <span class="node-icon">🖥️</span>
+            <div class="node-label">IT Dashboard</div>
+            <div class="node-sub">EC2 / App Runner</div>
+          </div>
+          <div class="arch-node">
+            <span class="node-icon">🤖</span>
+            <div class="node-label">AI Analysis</div>
+            <div class="node-sub">On-demand queries</div>
+          </div>
+          <div class="arch-node">
+            <span class="node-icon">📈</span>
+            <div class="node-label">Trends View</div>
+            <div class="node-sub">Phase 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid card-grid-2">
+        <div class="card" style="border-top: 3px solid var(--green-600)">
+          <div class="card-icon card-icon-green">🔐</div>
+          <h3>Okta — The Identity Anchor</h3>
+          <p>Okta is the source of truth for user identity. Email is the universal key that links all four systems. Every other data source maps back to the Okta user record via email address.</p>
+          <span class="card-tag tag-green">Identity Layer</span>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--blue)">
+          <div class="card-icon card-icon-blue">💻</div>
+          <h3>Device Data (Kandji / MDM)</h3>
+          <p>Device age, model, assignment history, compliance status. Useful for knowing what hardware someone is running, flagging aging devices, and correlating device issues with ticket spikes.</p>
+          <span class="card-tag tag-blue">Hardware Context</span>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--orange)">
+          <div class="card-icon card-icon-orange">🎫</div>
+          <h3>FreshService — Ticket History</h3>
+          <p>Full ticket history per user. What issues do they create most? Which teams generate the most tickets? Volume over time reveals device health trends and support burden distribution.</p>
+          <span class="card-tag tag-orange">Support Signals</span>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--purple)">
+          <div class="card-icon card-icon-purple">📋</div>
+          <h3>Jira / ClickUp — Projects</h3>
+          <p>What sprints is this person on? What epics are they tagged in? This is the data that reveals actual team membership — not what HR says, but what the work actually shows.</p>
+          <span class="card-tag tag-purple">Team Signals</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════ SECTION 3 -->
+    <section id="insight">
+      <div class="section-eyebrow eyebrow-orange">💡 Section 03</div>
+      <h2 class="section-title">The Core Insight — It's a Data Problem, Not an AI Problem</h2>
+      <p class="section-lead">
+        The most important framing from the session. Get this right and the rest of the
+        architecture becomes obvious.
+      </p>
+
+      <div class="callout callout-green">
+        <div class="callout-icon">🎯</div>
+        <div class="callout-body">
+          <h4>"This is just a data aggregation problem."</h4>
+          <p>At its core, the User 360 is about aggregating data. You don't need AI for most of it — you just need the data ready. The only time AI is truly needed is at <strong>query time</strong> — when someone asks "what's going on with this user?" Everything else is pure data plumbing.</p>
+        </div>
+      </div>
+
+      <div class="card-grid card-grid-3" style="margin-top: 1.5rem">
+        <div class="card">
+          <div class="card-icon card-icon-green">📦</div>
+          <h3>Phase 1: Aggregate</h3>
+          <p>Sync all four data sources on a nightly schedule. No AI needed. Just ETL — Extract, Transform, Load into DuckDB on S3.</p>
+          <span class="card-tag tag-green">Data Layer</span>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-blue">🔍</div>
+          <h3>Phase 2: Query</h3>
+          <p>When someone looks up a specific user, pull real-time data and combine with the nightly snapshot. This is where you optionally add AI for analysis.</p>
+          <span class="card-tag tag-blue">Query Layer</span>
+        </div>
+        <div class="card">
+          <div class="card-icon card-icon-purple">🤖</div>
+          <h3>Phase 3: AI Analysis</h3>
+          <p>Only invoke AI at query time — not during sync. Ask "what trends do I see?", "what team is this person on?", "why are tickets spiking?"</p>
+          <span class="card-tag tag-purple">AI Layer</span>
+        </div>
+      </div>
+
+      <div class="callout callout-blue" style="margin-top: 1.5rem">
+        <div class="callout-icon">⚡</div>
+        <div class="callout-body">
+          <h4>Data Freshness Strategy</h4>
+          <p>User profiles don't change that often — a title change, a team change, an offboard. A <strong>daily sync</strong> is sufficient for bulk data. But when you pull a specific user, do it <strong>real-time / just-in-time</strong>. Best of both worlds: low API cost for bulk, fresh data for individual lookups.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════ SECTION 4 -->
+    <section id="superpowers">
+      <div class="section-eyebrow eyebrow-purple">⚡ Section 04</div>
+      <h2 class="section-title">Using Superpowers to Plan the System</h2>
+      <p class="section-lead">
+        Superpowers is a skills framework for AI coding tools that replaces ad-hoc planning with
+        a structured Socratic interview. It produces a detailed spec file, then execution-ready
+        task lists for sub-agents.
+      </p>
+
+      <div class="callout callout-purple">
+        <div class="callout-icon">🔗</div>
+        <div class="callout-body">
+          <h4>What is Superpowers?</h4>
+          <p>A GitHub-hosted skills framework (<a href="https://github.com/obra/superpowers" target="_blank">github.com/obra/superpowers</a>) that gives AI coding tools like Claude Code a structured methodology: brainstorm → spec → plan → TDD implementation. Think of it as planning mode <em>premium plus</em> — it interviews you before it writes a single line of code.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.15rem; font-weight:800; margin: 2rem 0 1rem; color: var(--gray-900)">The Superpowers Workflow — Step by Step</h3>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Install Superpowers</h4>
+            <p>Install via the Claude Code plugin marketplace: <code>/plugin install superpowers@claude-plugins-official</code>. Once installed, skills activate automatically in your sessions.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Start a Brainstorm with an Image or Description</h4>
+            <p>Type <code>/superpowers brainstorm</code> (or just invoke the brainstorm skill), then paste your mind map image or description. Superpowers kicks off a Socratic interview — it will ask 4-6 focused questions to narrow the design space before committing to anything.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Steer It With Your Domain Knowledge</h4>
+            <p>This is the most important step. AI doesn't know your environment — your hosting setup, your existing tools, your constraints. Inject your own knowledge into each answer. The gap between a generic plan and a great plan is almost entirely driven by <em>how much you steer it</em>. Expect 10x better output when you engage actively vs. just accepting defaults.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Review the Generated Spec</h4>
+            <p>Superpowers writes a spec file (Markdown) with all decisions, data models, storage layout, and architecture. Read it — verify the assumptions match your intent. It also presents a visual system diagram in the browser if you approve.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Approve and Choose Execution Mode</h4>
+            <p>After spec approval, Superpowers asks: <strong>inline execution</strong> (same context) or <strong>sub-agent execution</strong> (fresh context per task). Choose sub-agents. Each task gets a clean context window — no accumulated noise from the planning phase — which leads to cleaner, more reliable implementation.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h4>Let Sub-Agents Build It</h4>
+            <p>Superpowers breaks the plan into discrete tasks, each assigned to a separate sub-agent. For a system like User 360, expect 15–20 minutes of generation time. The result is a step-by-step implementation — each sub-agent works on its task with full spec context but without the messy planning conversation history.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-orange">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <h4>Why Not Just Let It Do Its Thing?</h4>
+          <p>You can — and you'll get a passable result. But AI doesn't know your organization uses App Runner instead of ECS, or that you already have a VPC configured, or that your Okta tenant has specific API rate limits. Every piece of context you inject turns generic architecture advice into a plan that will actually work in your specific environment.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════ SECTION 5 -->
+    <section id="decisions">
+      <div class="section-eyebrow eyebrow-green">🏗️ Section 05</div>
+      <h2 class="section-title">The Architecture Decisions — Q&amp;A Walkthrough</h2>
+      <p class="section-lead">
+        Superpowers asked six pivotal questions. These are the most architecturally decisive
+        choices in the system. Here's what was decided and why.
+      </p>
+
+      <table class="decision-table">
+        <thead>
+          <tr>
+            <th>Superpowers Asked</th>
+            <th>Decision</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="decision-q">What is the primary use case — ops dashboard, leadership reporting, or per-person 360?</span></td>
+            <td><span class="decision-a">All of the above: per-person 360 first (Phase 1), trends on the same foundation (Phase 2)</span></td>
+            <td><span class="decision-why">IT ops needs the per-person view now. Trends analytics is a natural extension on the same data model — no reason to split them.</span></td>
+          </tr>
+          <tr>
+            <td><span class="decision-q">How fresh does the data need to be? (Most architecturally decisive question)</span></td>
+            <td><span class="decision-a">Daily nightly sync for all users. Real-time / just-in-time when pulling a specific individual user.</span></td>
+            <td><span class="decision-why">User profiles don't change hourly — a title change, offboard, or team change is the meaningful update cadence. Real-time per user balances freshness with API cost. Determines whether data is copied (yes) or queried live (no).</span></td>
+          </tr>
+          <tr>
+            <td><span class="decision-q">How clean is identity linking between Okta, devices, FreshService, and Jira?</span></td>
+            <td><span class="decision-a">Email is the source of truth across all four systems</span></td>
+            <td><span class="decision-why">No two users share an email address. Every system stores the user's work email. This is the only field guaranteed to be consistent across all four sources — use it as the join key.</span></td>
+          </tr>
+          <tr>
+            <td><span class="decision-q">Where does this run and in what stack?</span></td>
+            <td><span class="decision-a">AWS Lambda for compute. Provisioned via AWS CLI. GitHub Actions for CI/CD triggers.</span></td>
+            <td><span class="decision-why">Lambdas are event-driven and cost-effective for nightly syncs. AWS CLI lets you set up infrastructure quickly — just install it and instruct Claude to create the Lambdas. No containers needed for this workload.</span></td>
+          </tr>
+          <tr>
+            <td><span class="decision-q">Where does the data actually live?</span></td>
+            <td><span class="decision-a">AWS S3 bucket as storage. AWS Secrets Manager for credentials.</span></td>
+            <td><span class="decision-why">S3 is free of ops overhead, highly durable, and integrates naturally with Lambda. Secrets Manager keeps API keys out of code. Per-user JSON on S3 was considered and explicitly rejected — painful to work with, no querying capability.</span></td>
+          </tr>
+          <tr>
+            <td><span class="decision-q">How do we structure the data inside S3?</span></td>
+            <td><span class="decision-a">DuckDB (columnar database) on top of S3 files</span></td>
+            <td><span class="decision-why">DuckDB is open-source, column-oriented (great for analytical queries like ticket volume per team), and works over S3 natively. Rejected: per-user JSON (CLI must download entire DB to query), SQLite (concurrent write conflicts). DuckDB is the best fit for 10k-user scale with minimal ops overhead.</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-blue" style="margin-top: 1.5rem">
+        <div class="callout-icon">🦆</div>
+        <div class="callout-body">
+          <h4>Why DuckDB? (New to You)</h4>
+          <p>DuckDB is an open-source, embedded analytical database — think SQLite but designed for columnar analytics rather than transactional workloads. It reads Parquet files directly from S3, supports SQL queries, runs in-process with no server required, and handles 10k users with ease. "Slightly more code, no slowdown" — the ideal tradeoff for this use case. <strong>Learn more:</strong> <a href="https://duckdb.org" target="_blank">duckdb.org</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════ SECTION 6 -->
+    <section id="architecture">
+      <div class="section-eyebrow eyebrow-blue">🏛️ Section 06</div>
+      <h2 class="section-title">Full System Architecture</h2>
+      <p class="section-lead">
+        The complete picture — from API sources to the IT team's browser. Everything below
+        is what Superpowers designed based on the decisions made in the interview.
+      </p>
+
+      <div class="card-grid" style="grid-template-columns: 1fr 1fr; gap: 1.25rem">
+        <div class="card" style="border-top: 3px solid var(--green-600)">
+          <div class="card-icon card-icon-green">📥</div>
+          <h3>Data Ingestion</h3>
+          <ul style="list-style:none; font-size:.9rem; color:var(--gray-600); line-height:2">
+            <li>▸ AWS Lambda functions, one per source</li>
+            <li>▸ Nightly schedule (EventBridge cron)</li>
+            <li>▸ Email as join key across all sources</li>
+            <li>▸ API credentials from Secrets Manager</li>
+            <li>▸ Writes Parquet to S3 bucket</li>
+          </ul>
+          <span class="card-tag tag-green">AWS Lambda + EventBridge</span>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--blue)">
+          <div class="card-icon card-icon-blue">🗄️</div>
+          <h3>Storage Layer</h3>
+          <ul style="list-style:none; font-size:.9rem; color:var(--gray-600); line-height:2">
+            <li>▸ S3 bucket (low-cost, durable, serverless)</li>
+            <li>▸ DuckDB queries Parquet on S3</li>
+            <li>▸ Columnar format → fast analytical queries</li>
+            <li>▸ No database server to manage</li>
+            <li>▸ Credentials in AWS Secrets Manager</li>
+          </ul>
+          <span class="card-tag tag-blue">S3 + DuckDB + Parquet</span>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--orange)">
+          <div class="card-icon card-icon-orange">⚡</div>
+          <h3>Real-Time Lookup</h3>
+          <ul style="list-style:none; font-size:.9rem; color:var(--gray-600); line-height:2">
+            <li>▸ Per-user request → Lambda triggered</li>
+            <li>▸ Live pull from Okta, device, FreshService, Jira</li>
+            <li>▸ Merged with last nightly snapshot</li>
+            <li>▸ AI analysis layer (optional, on-demand)</li>
+            <li>▸ Returns full 360 view of the user</li>
+          </ul>
+          <span class="card-tag tag-orange">Just-in-Time API Calls</span>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--purple)">
+          <div class="card-icon card-icon-purple">🖥️</div>
+          <h3>Frontend Dashboard</h3>
+          <ul style="list-style:none; font-size:.9rem; color:var(--gray-600); line-height:2">
+            <li>▸ Hosted on EC2 or AWS App Runner</li>
+            <li>▸ Behind Okta authentication (OIDC)</li>
+            <li>▸ Per-person 360 view (Phase 1)</li>
+            <li>▸ Trends charts: ticket volume, device age</li>
+            <li>▸ Team correlation analysis (Phase 2)</li>
+          </ul>
+          <span class="card-tag tag-purple">EC2 / App Runner</span>
+        </div>
+      </div>
+
+      <div class="callout callout-green" style="margin-top: 1.5rem">
+        <div class="callout-icon">🚀</div>
+        <div class="callout-body">
+          <h4>Hosting Alternatives (If You Don't Have AWS)</h4>
+          <p>AWS is the recommended path because it unifies compute (Lambda), storage (S3), secrets (Secrets Manager), and hosting (EC2/App Runner) under one set of credentials. But the same architecture works with: <strong>Vercel + PlanetScale</strong> (no-server frontend + managed DB), <strong>GitHub Actions + GitHub Pages</strong> (static dashboard, simple sync), or <strong>Netlify + any cloud DB</strong>. The data model (DuckDB/Parquet) is portable across all of these.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════ SECTION 7 -->
+    <section id="prompts">
+      <div class="section-eyebrow eyebrow-purple">💬 Section 07</div>
+      <h2 class="section-title">Prompt Library — Copy &amp; Use These</h2>
+      <p class="section-lead">
+        Every prompt used in the planning session, extracted and annotated. Use these exactly
+        as shown, or adapt them to your environment.
+      </p>
+
+      <!-- PROMPT 1 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #1 — Initial Brainstorm Kickoff</span>
+          <span class="prompt-badge">Superpowers · Entry Point</span>
+        </div>
+        <div class="prompt-body"><span class="kw">/superpowers brainstorm</span>
+
+<span class="cm">-- Then describe your system, or paste a mind map image --</span>
+
+Help me design this system.
+
+<span class="str">[Paste your mind map or describe the data sources]</span>
+
+<span class="cm">-- Example description if not using an image --</span>
+I want to build a single source of truth for IT users that aggregates:
+- Okta (user identity and profile)
+- Kandji / MDM (device assignment and age)
+- FreshService (ticket history and volume)
+- Jira (projects and sprint membership)
+
+The goal is a per-person 360 dashboard for IT teams, and trend analytics as a second phase.</div>
+        <div class="prompt-context">This is the entry point. Superpowers will follow up with ~6 clarifying questions. Answer each one with your actual environment context — don't just pick defaults. The quality of the plan is proportional to how much domain knowledge you inject here.</div>
+      </div>
+
+      <!-- PROMPT 2 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #2 — Data Freshness Answer</span>
+          <span class="prompt-badge">Superpowers Interview · Most Critical Question</span>
+        </div>
+        <div class="prompt-body"><span class="cm">-- When Superpowers asks: "How fresh does the data need to be?" --</span>
+
+I want a <span class="kw">daily nightly sync</span> for all users in bulk.
+
+But when I pull a specific individual user, I want it to be <span class="kw">real-time / just-in-time</span> —
+it should hit the live APIs at lookup time, not just serve cached data.
+
+<span class="cm">-- Why this matters architecturally: --</span>
+<span class="cm">This choice determines whether we copy data into a local store or query live.</span>
+<span class="cm">The answer: BOTH. Nightly for bulk analytics, live for individual lookups.</span></div>
+        <div class="prompt-context">Superpowers called this "the single most architecturally decisive question." Your answer determines the entire ingestion architecture. The hybrid approach (nightly + real-time per-user) is the recommended pattern for this type of system.</div>
+      </div>
+
+      <!-- PROMPT 3 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #3 — Adding the Frontend</span>
+          <span class="prompt-badge">Design Scope Expansion</span>
+        </div>
+        <div class="prompt-body"><span class="cm">-- When you notice the plan is missing the frontend --</span>
+
+Can we also add a <span class="kw">front-end dashboard</span> with all user stats
+so that the <span class="str">IT team can view these users</span>?
+
+I do not see that in the current design. We need a web UI where
+IT staff can search for a user and see their full 360 view,
+as well as trend charts (ticket volume, device age, team correlation).</div>
+        <div class="prompt-context">Superpowers is backend-focused by default. If you want a frontend, ask for it explicitly mid-interview. This is a great example of steering the plan in real time — you caught the gap and added it before the spec was finalized.</div>
+      </div>
+
+      <!-- PROMPT 4 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #4 — Hosting Clarification</span>
+          <span class="prompt-badge">Infrastructure Decision</span>
+        </div>
+        <div class="prompt-body"><span class="cm">-- When Superpowers asks how to host the frontend --</span>
+
+What if I have an <span class="kw">EC2 instance</span> or server on <span class="str">AWS</span>
+to host it that way?
+
+<span class="cm">-- Alternative versions depending on your setup: --</span>
+We already have <span class="kw">AWS App Runner</span> set up with our IAM / VPC / ops pattern.
+  → Use App Runner, not EC2.
+
+We use <span class="kw">Vercel</span> for all frontend hosting.
+  → Use Vercel, keep the backend APIs on Lambda.
+
+We want to keep this fully internal with no external hosting.
+  → EC2 in private VPC, accessible via VPN only.</div>
+        <div class="prompt-context">Your hosting choice determines the deployment scripts Superpowers will generate. Be specific about what you actually have. If you already have App Runner + IAM configured, say so — it will generate cleaner infrastructure code than a generic EC2 setup.</div>
+      </div>
+
+      <!-- PROMPT 5 -->
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="prompt-title">Prompt #5 — Infrastructure Setup via Claude (Post-Plan)</span>
+          <span class="prompt-badge">AWS CLI · Implementation</span>
+        </div>
+        <div class="prompt-body"><span class="cm">-- After the plan is approved, in a NEW conversation: --</span>
+
+I have the following spec file: <span class="str">[paste spec contents or reference path]</span>
+
+Using <span class="kw">AWS CLI</span>, help me:
+1. Create the <span class="str">S3 bucket</span> for user data storage
+2. Create <span class="kw">Lambda functions</span> for each data source sync (Okta, Kandji, FreshService, Jira)
+3. Set up <span class="kw">EventBridge</span> cron rule for the nightly sync
+4. Store API credentials in <span class="str">AWS Secrets Manager</span>
+5. Deploy the <span class="kw">frontend dashboard</span> to EC2 / App Runner
+
+<span class="cm">-- Start with one piece at a time if this feels large: --</span>
+Install AWS CLI, then help me set up <span class="kw">just the S3 bucket and one Lambda</span>
+for the Okta sync. We'll add the others incrementally.</div>
+        <div class="prompt-context">Run this in a FRESH conversation with the spec file attached. Don't run implementation in the same context as planning — the accumulated planning conversation adds noise. Sub-agents or a new chat both work. Start small (one Lambda) and verify before building the rest.</div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════ SECTION 8 -->
+    <section id="techstack">
+      <div class="section-eyebrow eyebrow-orange">🛠️ Section 08</div>
+      <h2 class="section-title">Tech Stack Reference</h2>
+      <p class="section-lead">Every tool in the system, what it does, and why it was chosen.</p>
+
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div class="tool-name">Okta</div>
+          <div class="tool-desc">Identity provider and user profile source. The anchor system — email is your universal join key.</div>
+          <div class="tool-cmd">Identity Layer</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Kandji / MDM</div>
+          <div class="tool-desc">Mobile Device Management. Provides device model, age, compliance status, and assignment history.</div>
+          <div class="tool-cmd">Device Data</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">FreshService</div>
+          <div class="tool-desc">IT ticketing system. Ticket history, categories, volume over time, and resolution patterns.</div>
+          <div class="tool-cmd">Ticket History</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Jira / ClickUp</div>
+          <div class="tool-desc">Project tracking. Sprint and epic membership reveals actual team relationships. Interchangeable.</div>
+          <div class="tool-cmd">Project Signals</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">AWS Lambda</div>
+          <div class="tool-desc">Serverless compute for sync functions. One Lambda per data source. Triggered nightly or on-demand.</div>
+          <div class="tool-cmd">aws lambda create</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Amazon S3</div>
+          <div class="tool-desc">Object storage for Parquet files. No-ops, durable, cheap. Where all user data lives between syncs.</div>
+          <div class="tool-cmd">aws s3 mb</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">DuckDB</div>
+          <div class="tool-desc">Embedded columnar analytics engine. Queries Parquet on S3 directly. Open-source, no server needed.</div>
+          <div class="tool-cmd">pip install duckdb</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Secrets Manager</div>
+          <div class="tool-desc">Stores all API keys (Okta token, FreshService key, Jira token). Never hardcode credentials.</div>
+          <div class="tool-cmd">aws secretsmanager</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">EventBridge</div>
+          <div class="tool-desc">Cron scheduler for nightly Lambda triggers. Set the schedule rule once, it runs forever.</div>
+          <div class="tool-cmd">aws events put-rule</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">EC2 / App Runner</div>
+          <div class="tool-desc">Hosts the web dashboard. App Runner preferred if already in your AWS setup — less ops than EC2.</div>
+          <div class="tool-cmd">Frontend Host</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Superpowers</div>
+          <div class="tool-desc">Planning skills framework. Socratic interview → spec → sub-agent execution. Installed as Claude plugin.</div>
+          <div class="tool-cmd">/superpowers brainstorm</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">GitHub Actions</div>
+          <div class="tool-desc">CI/CD for deploying Lambda updates and dashboard changes. Optional but strongly recommended.</div>
+          <div class="tool-cmd">CI/CD Trigger</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════════════ SECTION 9 -->
+    <section id="philosophy">
+      <div class="section-eyebrow eyebrow-purple">💭 Section 09</div>
+      <h2 class="section-title">Key Takeaways &amp; Mental Models</h2>
+      <p class="section-lead">The principles behind this session that apply to any data aggregation + AI project.</p>
+
+      <div class="philosophy-grid">
+        <div class="philosophy-card accent-green">
+          <div class="philosophy-quote">"It's a data aggregation problem — not an AI problem."</div>
+          <div class="philosophy-explain">Get the data pipeline right first. AI is just the query layer at the end. Don't let AI excitement skip you past the boring (but essential) ETL work.</div>
+        </div>
+        <div class="philosophy-card accent-blue">
+          <div class="philosophy-quote">"HR data is never the source of truth for real teams."</div>
+          <div class="philosophy-explain">Actual team membership lives in Jira sprints, Slack channels, and ticket routing — not the org chart. Signal-based team detection beats any HR report.</div>
+        </div>
+        <div class="philosophy-card accent-orange">
+          <div class="philosophy-quote">"10x better results when you steer the AI with your own knowledge."</div>
+          <div class="philosophy-explain">AI planning tools don't know your environment, your constraints, or your existing infrastructure. Inject domain knowledge at every decision point — don't just accept defaults.</div>
+        </div>
+        <div class="philosophy-card accent-purple">
+          <div class="philosophy-quote">"Sub-agents keep context clean."</div>
+          <div class="philosophy-explain">Implementation in the same context as planning leads to muddied outputs. Fresh context for each task = cleaner code, fewer accumulated errors, more reliable results.</div>
+        </div>
+        <div class="philosophy-card accent-green" style="grid-column: span 2">
+          <div class="philosophy-quote">"Per-user JSON seemed easy until it wasn't."</div>
+          <div class="philosophy-explain">The speaker built the original version with per-user JSON files and called it "so painful to work with." You can't query across it efficiently, you have to download everything to filter, and concurrent writes create conflicts. DuckDB + Parquet on S3 looks like more work upfront but is dramatically easier to operate at scale.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════ QUICK REFERENCE -->
+    <section id="quickref">
+      <div class="quick-ref">
+        <h2>⚡ Quick Reference</h2>
+        <p class="quick-ref-sub">Everything you need at a glance — bookmark this section.</p>
+        <div class="qr-grid">
+          <div class="qr-col">
+            <h4>Architecture Decisions</h4>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><strong>Identity:</strong> email address is the join key across all four systems</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><strong>Sync:</strong> nightly batch for all users; real-time for individual lookups</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><strong>Compute:</strong> AWS Lambda (one per data source)</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><strong>Storage:</strong> S3 Parquet files + DuckDB for queries</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><strong>Credentials:</strong> AWS Secrets Manager — never hardcode keys</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><strong>Frontend:</strong> EC2 or App Runner, behind Okta auth</span>
+            </div>
+
+            <h4 style="margin-top:1.5rem">Superpowers Workflow</h4>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>/superpowers brainstorm</code> → paste image or description</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Answer interview questions with your real environment context</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Approve spec → choose sub-agent execution (not inline)</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Run implementation in a FRESH conversation with spec attached</span>
+            </div>
+          </div>
+          <div class="qr-col">
+            <h4>Data Sources to Integrate</h4>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>Okta</code> — user profile, groups, title, department</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>Kandji / MDM</code> — device model, age, compliance</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>FreshService</code> — ticket history, volume, categories</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span><code>Jira / ClickUp</code> — sprint and epic membership</span>
+            </div>
+
+            <h4 style="margin-top:1.5rem">Key Pitfalls to Avoid</h4>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Don't use per-user JSON — can't query across it, painful at scale</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Don't implement in the planning context — use sub-agents or a fresh chat</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Don't accept AI-generated defaults — steer with your environment details</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Don't skip Secrets Manager — API keys hardcoded in Lambdas is a security incident waiting to happen</span>
+            </div>
+            <div class="qr-item">
+              <div class="bullet"></div>
+              <span>Don't conflate "AI analysis" with "data pipeline" — build the pipeline first</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">User 360 · Source of Truth</div>
+  <p>Built and planned live using <span class="footer-accent">Superpowers + Claude Code</span>. From a design session walking through the full architecture for an IT user intelligence platform.</p>
+  <p style="margin-top:.5rem; color: var(--gray-600); font-size:.8rem;">
+    Topics: Okta · Kandji · FreshService · Jira · AWS Lambda · S3 · DuckDB · Superpowers · Sub-Agent Planning
+  </p>
+  <p style="margin-top:.75rem; font-size:.8rem">
+    <a href="https://github.com/obra/superpowers" target="_blank" style="color: var(--green-400)">github.com/obra/superpowers</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/kkudumu/source-of-truth-problem" target="_blank" style="color: var(--green-400)">github.com/kkudumu/source-of-truth-problem</a>
+  </p>
+</footer>
+
+<script>
+  // Copy button on prompt cards
+  document.querySelectorAll('.prompt-card').forEach(card => {
+    const header = card.querySelector('.prompt-header');
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.onclick = () => {
+      const body = card.querySelector('.prompt-body').innerText;
+      navigator.clipboard.writeText(body).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    };
+    header.appendChild(btn);
+  });
+
+  // Active TOC highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(l => l.style.color = '');
+        const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+        if (active) active.style.color = 'var(--green-600)';
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

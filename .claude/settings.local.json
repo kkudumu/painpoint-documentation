@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p ~/.claude/ftm-state)",
+      "Bash(date -Iseconds)",
+      "Bash(echo \"ai-documentation-guide.html corrections plan presented $\\(date -Iseconds\\)\")"
+    ]
+  }
+}
